@@ -2095,7 +2095,6 @@ input[type=range]::-moz-range-thumb{
         box.appendChild(mk('p', 'r-line', name + ' 님 · ' + set.label + ' × ' + order.people + '명 · 예상 ' + won(order.total)));
         box.appendChild(mk('p', '', '희망 일시: ' + fmtWhenInput(order.when) + ' · 공간: ' + (order.space || '미정')));
         box.appendChild(mk('p', 'r-demo', '이 접수는 데모 체험용이라 실제 주문·결제·연락은 이루어지지 않아요. 아래 ‘데모 접수 목록’에만 저장됐어요.'));
-        box.appendChild(mk('p', 'r-demo', '* 실제 납품 시 사장님 구글 시트 + 이메일/카톡 알림으로 자동 연결됩니다'));
         orderReceipt.appendChild(box);
       }
 
