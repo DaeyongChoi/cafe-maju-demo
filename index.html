@@ -1,0 +1,2130 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1B3B4B">
+<title>카페마주 CAFE MAJU · 24시간 AI 점장 데모 | 리봄AI마케팅연구소</title>
+<meta name="description" content="광명시사회연대경제혁신센터 마주 1층 카페마주(CAFE MAJU) 맞춤형 AI 비서·마케팅 데모 웹앱 — 카페 안내, 24시간 AI 점장 상담, 사장님 AI 홍보문 생성기, 단체주문 계산기. DEMO · 리봄AI마케팅연구소 소상공인 맞춤형 AI 데모 1호.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%231B3B4B'/%3E%3Ctext x='50' y='68' font-size='56' text-anchor='middle'%3E%E2%98%95%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800;900&family=Noto+Serif+KR:wght@600;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --espresso:#2C1E16;
+  --espresso-2:#3E2A1E;
+  --navy:#1B3B4B;
+  --navy-2:#255368;
+  --navy-soft:#E4EEF1;
+  --cream:#F8F4EE;
+  --cream-2:#EFE6D8;
+  --paper:#FFFDF9;
+  --sage:#6E8A67;
+  --sage-soft:#E7EFE3;
+  --terra:#C4673F;
+  --terra-soft:#FBEADF;
+  --gold:#D9A441;
+  --gold-soft:#FBF1DA;
+  --ink:#2B211A;
+  --muted:#6E6157;
+  --line:#E7DDCE;
+  --radius:20px;
+  --shadow:0 10px 30px rgba(44,30,22,.07);
+  --shadow-sm:0 3px 12px rgba(44,30,22,.06);
+  --sans:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic','맑은 고딕',sans-serif;
+  --serif:'Noto Serif KR','Nanum Myeongjo',serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%; scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:var(--sans);
+  color:var(--ink);
+  background:
+    radial-gradient(900px 420px at 100% -60px, rgba(196,103,63,.09), transparent 60%),
+    radial-gradient(760px 420px at -10% 30%, rgba(27,59,75,.07), transparent 60%),
+    var(--cream);
+  line-height:1.65;
+  font-size:16px;
+  word-break:keep-all;
+  overflow-wrap:anywhere;
+}
+button,input,select,textarea{font:inherit; color:inherit}
+button{cursor:pointer}
+a{color:inherit}
+img{max-width:100%; display:block}
+[hidden]{display:none !important}
+:focus-visible{outline:3px solid var(--gold); outline-offset:2px}
+.sr-only{position:absolute !important; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; border:0}
+
+/* ===== DEMO RIBBON ===== */
+.demo-ribbon{
+  background:linear-gradient(90deg, #22150F 0%, #2C1E16 55%, #3A2519 100%);
+  color:#F3E7D6;
+  font-size:11.5px;
+  letter-spacing:.09em;
+  font-weight:500;
+  text-align:center;
+  padding:8px 14px;
+  line-height:1.5;
+}
+.demo-ribbon b{color:#F6C97A; font-weight:800; letter-spacing:.14em; margin-right:6px}
+
+/* ===== HERO ===== */
+.hero{
+  position:relative;
+  overflow:hidden;
+  color:#FBF6EE;
+  background:linear-gradient(135deg, #14303D 0%, #1B3B4B 48%, #2C1E16 100%);
+}
+.hero::before{
+  content:""; position:absolute; width:420px; height:420px; border-radius:50%;
+  right:-120px; top:-160px;
+  background:radial-gradient(circle at 35% 35%, rgba(217,164,65,.30), rgba(217,164,65,0) 68%);
+  pointer-events:none;
+}
+.hero::after{
+  content:""; position:absolute; width:340px; height:340px; border-radius:50%;
+  left:-140px; bottom:-190px;
+  background:radial-gradient(circle at 60% 40%, rgba(122,146,115,.32), rgba(122,146,115,0) 70%);
+  pointer-events:none;
+}
+.hero-inner{
+  position:relative; z-index:1;
+  max-width:1120px; margin:0 auto;
+  padding:30px 18px 30px;
+  display:flex; flex-direction:column; gap:22px;
+}
+.eyebrow{
+  display:inline-flex; align-items:center; gap:8px;
+  font-size:.78rem; letter-spacing:.12em; color:#F2D9A8; font-weight:700;
+  margin-bottom:8px;
+}
+.eyebrow::before{content:""; width:26px; height:2px; background:var(--gold); border-radius:2px}
+.hero h1{
+  font-family:var(--serif); font-weight:900;
+  font-size:clamp(2.2rem, 8.6vw, 3.5rem);
+  line-height:1.12; margin:0 0 10px; letter-spacing:-.01em;
+}
+.hero h1 .en{
+  display:inline-block; margin-left:8px;
+  font-family:var(--sans); font-weight:700; letter-spacing:.16em;
+  font-size:clamp(.85rem, 3.1vw, 1.05rem); color:#E9C98B; vertical-align:middle;
+}
+.tagline{font-size:clamp(1rem, 3.6vw, 1.18rem); font-weight:700; margin:0 0 6px; color:#FDF7EC}
+.hero-desc{margin:0; font-size:.88rem; color:#C9D6DB}
+.hero-cta{display:flex; flex-wrap:wrap; gap:10px; margin-top:18px}
+.hero-card{
+  background:rgba(255,253,249,.09);
+  border:1px solid rgba(255,248,235,.22);
+  border-radius:20px;
+  padding:18px 18px 16px;
+  backdrop-filter:blur(6px);
+  -webkit-backdrop-filter:blur(6px);
+  max-width:420px;
+}
+.hero-card-label{font-size:.74rem; letter-spacing:.1em; color:#E7D3B1; font-weight:700; margin-bottom:8px}
+.hero-status-text{font-size:.95rem; font-weight:500; margin:10px 0 8px; color:#FBF5EA; line-height:1.55}
+.hero-clock{font-size:.78rem; color:#B7C8CF; margin:0}
+
+/* ===== STATUS PILL ===== */
+.status-pill{
+  display:inline-flex; align-items:center; gap:8px;
+  padding:6px 14px 6px 12px; border-radius:999px;
+  font-weight:800; font-size:.9rem; line-height:1.3;
+  border:1.5px solid transparent; white-space:nowrap;
+}
+.status-pill .dot{width:9px; height:9px; border-radius:50%; flex:none}
+.status-pill.is-open{background:var(--sage-soft); color:#3E5B38; border-color:#BFD3B7}
+.status-pill.is-open .dot{background:#4E9A43; box-shadow:0 0 0 0 rgba(78,154,67,.5); animation:pulse 1.8s infinite}
+.status-pill.is-closed{background:var(--terra-soft); color:#8E3F1D; border-color:#F0C9B3}
+.status-pill.is-closed .dot{background:var(--terra)}
+.status-pill.is-soon{background:var(--gold-soft); color:#7A5612; border-color:#EAD29B}
+.status-pill.is-soon .dot{background:var(--gold)}
+.hero .status-pill.is-open{background:rgba(90,146,80,.24); color:#D8F0D2; border-color:rgba(151,205,140,.45)}
+.hero .status-pill.is-closed{background:rgba(196,103,63,.26); color:#FFD9C4; border-color:rgba(240,170,135,.45)}
+.hero .status-pill.is-soon{background:rgba(217,164,65,.22); color:#FFE6B3; border-color:rgba(240,210,145,.45)}
+@keyframes pulse{
+  0%{box-shadow:0 0 0 0 rgba(78,154,67,.45)}
+  70%{box-shadow:0 0 0 8px rgba(78,154,67,0)}
+  100%{box-shadow:0 0 0 0 rgba(78,154,67,0)}
+}
+@media (prefers-reduced-motion: reduce){ .status-pill.is-open .dot{animation:none} }
+
+/* ===== TABS ===== */
+.tabbar{
+  position:sticky; top:0; z-index:60;
+  background:rgba(248,244,238,.93);
+  backdrop-filter:blur(12px);
+  -webkit-backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--line);
+  box-shadow:0 4px 18px rgba(44,30,22,.05);
+}
+.tabbar-inner{
+  max-width:1120px; margin:0 auto;
+  display:flex; gap:6px; padding:8px 10px;
+  overflow-x:auto; scrollbar-width:none;
+}
+.tabbar-inner::-webkit-scrollbar{display:none}
+.tab{
+  flex:1 1 0; min-width:0;
+  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px;
+  border:1px solid transparent; background:transparent;
+  border-radius:14px; padding:8px 6px; min-height:52px;
+  color:var(--ink); font-weight:700;
+  transition:background .15s ease, color .15s ease, border-color .15s ease;
+}
+.tab:hover{background:rgba(27,59,75,.07)}
+.tab .tab-ico{font-size:1.1rem; line-height:1}
+.tab .tab-txt{display:flex; flex-direction:column; align-items:center; line-height:1.2}
+.tab .tab-txt b{font-size:.82rem; font-weight:800; white-space:nowrap}
+.tab .tab-txt small{display:none; font-size:.68rem; color:#F0D9AE; font-weight:500}
+.tab.is-active{background:var(--navy); color:#FBF6EE; border-color:var(--navy); box-shadow:0 4px 12px rgba(27,59,75,.25)}
+.tab.is-active .tab-txt small{display:block}
+
+/* ===== LAYOUT ===== */
+.wrap{max-width:1120px; margin:0 auto; padding:18px 14px 44px}
+.panel{scroll-margin-top:74px; animation:fadeIn .22s ease}
+@keyframes fadeIn{from{opacity:0; transform:translateY(4px)} to{opacity:1; transform:none}}
+@media (prefers-reduced-motion: reduce){ .panel{animation:none} html{scroll-behavior:auto} }
+.grid-2{display:grid; grid-template-columns:minmax(0,1fr); gap:14px}
+.span-2{grid-column:auto}
+
+.card{
+  background:var(--paper);
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  padding:18px 16px;
+  box-shadow:var(--shadow-sm);
+  min-width:0;
+}
+.card-head{display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; margin-bottom:10px}
+.card h2{
+  font-family:var(--serif); font-size:1.12rem; font-weight:700; line-height:1.35;
+  margin:0 0 8px; color:var(--espresso); letter-spacing:-.005em;
+}
+.card-head h2{margin:0}
+.card h3{font-size:.98rem; margin:0 0 6px; color:var(--espresso)}
+.muted{color:var(--muted); font-size:.9rem; margin:0 0 10px}
+.note{font-size:.78rem; color:var(--muted); line-height:1.55; margin:10px 0 0}
+.badge{display:inline-flex; align-items:center; gap:5px; padding:3px 10px; border-radius:999px; font-size:.72rem; font-weight:700; white-space:nowrap}
+.badge-sample{background:var(--terra-soft); color:#8E3F1D; border:1px solid #F0C9B3}
+.badge-soft{background:var(--navy-soft); color:var(--navy); border:1px solid #C7DAE0}
+.badge-gold{background:var(--gold-soft); color:#7A5612; border:1px solid #EAD29B}
+
+/* ===== BUTTONS ===== */
+.btn{
+  display:inline-flex; align-items:center; justify-content:center; gap:7px;
+  min-height:44px; padding:10px 18px; border-radius:999px;
+  font-weight:700; font-size:.9rem; text-decoration:none;
+  border:1.5px solid transparent; line-height:1.25;
+  transition:transform .08s ease, background .15s ease, box-shadow .15s ease;
+  text-align:center;
+}
+.btn:active{transform:translateY(1px)}
+.btn-navy{background:var(--navy); color:#FBF6EE; box-shadow:0 4px 12px rgba(27,59,75,.22)}
+.btn-navy:hover{background:var(--navy-2)}
+.btn-cream{background:#FBF6EE; color:var(--espresso)}
+.btn-cream:hover{background:#fff}
+.btn-terra{background:var(--terra); color:#FFF9F4; box-shadow:0 4px 12px rgba(196,103,63,.25)}
+.btn-terra:hover{background:#B05A35}
+.btn-ghost{background:rgba(255,255,255,.06); color:#FBF6EE; border-color:rgba(251,246,238,.45)}
+.btn-ghost:hover{background:rgba(255,255,255,.14)}
+.btn-line{background:var(--paper); color:var(--navy); border-color:#BFD3DA}
+.btn-line:hover{background:var(--navy-soft)}
+.btn-block{width:100%}
+.btn-mini{
+  border:1px solid var(--line); background:var(--paper); color:var(--muted);
+  border-radius:999px; font-size:.76rem; font-weight:700; padding:6px 12px; min-height:32px;
+}
+.btn-mini:hover{background:var(--cream)}
+.btn-row{display:flex; flex-wrap:wrap; gap:8px; margin-top:12px}
+
+/* ===== TAB 1 : HOME ===== */
+.status-hero{display:flex; flex-direction:column; gap:10px; align-items:flex-start}
+.status-msg{font-size:1rem; font-weight:700; margin:0; line-height:1.55; color:var(--espresso)}
+.status-clock{font-size:.8rem; color:var(--muted); margin:0}
+.status-big-wrap{display:flex; flex-wrap:wrap; align-items:center; gap:12px}
+.schedule{margin-top:14px; border-top:1px dashed var(--line); padding-top:10px; display:grid; gap:2px}
+.schedule-row{
+  display:flex; align-items:center; justify-content:space-between; gap:10px;
+  padding:7px 10px; border-radius:10px; font-size:.88rem;
+}
+.schedule-row .s-day{font-weight:700; color:var(--espresso)}
+.schedule-row .s-time{color:var(--muted); font-variant-numeric:tabular-nums}
+.schedule-row.is-today{background:var(--navy-soft); color:var(--navy)}
+.schedule-row.is-today .s-day{color:var(--navy)}
+.schedule-row.is-today .s-time{color:var(--navy); font-weight:700}
+.schedule-row.is-today .s-day::after{content:" · 오늘"; font-size:.72rem; font-weight:700; color:var(--terra); margin-left:4px}
+@media (min-width: 900px){
+  .schedule{grid-template-columns:repeat(7, minmax(0,1fr)); gap:8px; border-top:1px dashed var(--line); padding-top:14px; margin-top:16px}
+  .schedule-row{flex-direction:column; align-items:flex-start; justify-content:flex-start; gap:2px; padding:10px 12px; border:1px solid var(--line); background:var(--cream); border-radius:12px}
+  .schedule-row .s-day{font-size:.82rem}
+  .schedule-row .s-time{font-size:.78rem}
+  .schedule-row.is-today{border-color:#BFD3DA; background:var(--navy-soft)}
+  .schedule-row.is-today .s-day::after{display:block; margin-left:0; content:"오늘"; font-size:.68rem}
+}
+
+.story-text{margin:0 0 12px; font-size:.93rem; color:#4A3A2F}
+.value-grid{display:grid; grid-template-columns:minmax(0,1fr); gap:10px}
+.value-tile{display:flex; gap:12px; align-items:flex-start; background:var(--cream); border:1px solid var(--line); border-radius:14px; padding:12px}
+.value-ico{font-size:1.35rem; line-height:1.2; flex:none}
+.value-tile b{display:block; font-size:.9rem; color:var(--espresso)}
+.value-tile span{font-size:.82rem; color:var(--muted); line-height:1.5}
+
+.info-list{display:grid; gap:10px; margin:0 0 4px; padding:0; list-style:none}
+.info-list li{display:flex; gap:10px; align-items:flex-start; font-size:.9rem}
+.info-list .i-ico{flex:none; width:22px; text-align:center; line-height:1.5}
+.info-list b{display:block; font-size:.76rem; color:var(--muted); font-weight:700; letter-spacing:.02em}
+.info-list span.v{color:var(--espresso); font-weight:500}
+.info-list a{color:var(--navy); font-weight:700; text-decoration:underline; text-underline-offset:3px}
+
+.qr-wrap{display:flex; gap:16px; align-items:center; flex-wrap:wrap}
+.qr-frame{
+  flex:none; background:#fff; border:1px solid var(--line); border-radius:16px; padding:10px;
+  box-shadow:var(--shadow-sm); width:172px; height:172px; display:flex; align-items:center; justify-content:center;
+}
+.qr-frame img{width:100%; height:100%; object-fit:contain; border-radius:8px}
+.qr-frame .qr-missing{font-size:.72rem; color:var(--muted); text-align:center; padding:8px}
+.qr-body{flex:1 1 190px; min-width:0}
+.qr-url{font-size:.8rem; color:var(--navy); font-weight:700; background:var(--navy-soft); border-radius:10px; padding:8px 10px; display:block; text-decoration:none; overflow-wrap:anywhere}
+.qr-tip{font-size:.82rem; color:var(--muted); margin:8px 0 0}
+
+.floor-list{list-style:none; padding:0; margin:0; display:grid; gap:8px}
+.floor-item{display:flex; gap:10px; align-items:flex-start; padding:10px 12px; border-radius:14px; background:var(--cream); border:1px solid var(--line)}
+.floor-tag{flex:none; min-width:44px; text-align:center; font-weight:800; font-size:.78rem; background:var(--navy); color:#FBF6EE; border-radius:9px; padding:4px 6px; margin-top:1px}
+.floor-item.is-focus .floor-tag{background:var(--terra)}
+.floor-name{font-weight:700; font-size:.9rem; color:var(--espresso)}
+.floor-desc{font-size:.82rem; color:var(--muted); line-height:1.5}
+
+.taste-grid{display:grid; grid-template-columns:minmax(0,1fr); gap:10px}
+.taste-card{background:linear-gradient(160deg, #F3EEE5 0%, #FFFDF9 70%); border:1px solid var(--line); border-radius:14px; padding:12px 13px}
+.taste-card .t-ico{font-size:1.3rem}
+.taste-card b{display:block; font-size:.9rem; margin:4px 0 2px; color:var(--espresso)}
+.taste-card span{font-size:.82rem; color:var(--muted); line-height:1.5; display:block}
+
+.menu-list{list-style:none; padding:0; margin:0; display:grid; gap:4px}
+.menu-item{display:flex; align-items:baseline; gap:8px; padding:9px 2px; border-bottom:1px dashed var(--line)}
+.menu-item:last-child{border-bottom:0}
+.menu-main{flex:1 1 auto; min-width:0}
+.menu-name{font-weight:700; font-size:.92rem; color:var(--espresso)}
+.menu-name .hot{font-size:.68rem; font-weight:800; color:#8E3F1D; background:var(--terra-soft); border-radius:6px; padding:1px 6px; margin-left:5px; vertical-align:1px}
+.menu-desc{font-size:.78rem; color:var(--muted); line-height:1.45}
+.menu-price{font-weight:800; font-size:.92rem; color:var(--navy); white-space:nowrap; font-variant-numeric:tabular-nums}
+.menu-price small{font-weight:600; font-size:.68rem; color:var(--terra); margin-left:3px}
+
+/* ===== TAB 2 : CHAT ===== */
+.chat-layout{display:grid; grid-template-columns:minmax(0,1fr); gap:14px; align-items:start}
+.chat-card{padding:0; overflow:hidden; display:flex; flex-direction:column}
+.chat-head{
+  display:flex; align-items:center; gap:10px;
+  padding:14px 14px 12px; border-bottom:1px solid var(--line);
+  background:linear-gradient(135deg, #17394A 0%, #1B3B4B 60%, #2C1E16 100%);
+  color:#FBF6EE;
+}
+.avatar{flex:none; width:42px; height:42px; border-radius:14px; background:rgba(255,253,249,.14); border:1px solid rgba(255,248,235,.28); display:flex; align-items:center; justify-content:center; font-size:1.3rem}
+.chat-name{font-weight:800; font-size:.98rem; line-height:1.3; display:flex; align-items:center; gap:6px; flex-wrap:wrap}
+.live-dot{display:inline-flex; align-items:center; gap:4px; font-size:.68rem; font-weight:800; background:rgba(110,138,103,.35); border:1px solid rgba(160,200,150,.5); color:#DAF0D4; border-radius:999px; padding:1px 8px}
+.live-dot::before{content:""; width:6px; height:6px; border-radius:50%; background:#8ED27F}
+.chat-sub{font-size:.74rem; color:#C4D3D8; margin-top:1px}
+.chat-head .btn-mini{margin-left:auto; flex:none; background:rgba(255,253,249,.1); color:#F3E9DA; border-color:rgba(255,248,235,.3)}
+.chat-head .btn-mini:hover{background:rgba(255,253,249,.2)}
+.chat-log{
+  flex:1 1 auto; overflow-y:auto; padding:14px 12px;
+  display:flex; flex-direction:column; gap:10px;
+  background:
+    radial-gradient(240px 140px at 100% 0%, rgba(217,164,65,.08), transparent 70%),
+    var(--cream);
+  height:360px; min-height:260px; max-height:52vh;
+  -webkit-overflow-scrolling:touch;
+}
+.msg{display:flex; flex-direction:column; max-width:88%}
+.msg-bot{align-self:flex-start}
+.msg-user{align-self:flex-end; align-items:flex-end}
+.bubble{
+  padding:10px 13px; border-radius:16px; font-size:.9rem; line-height:1.6;
+  white-space:normal; word-break:keep-all;
+  box-shadow:0 2px 8px rgba(44,30,22,.06);
+}
+.msg-bot .bubble{background:var(--paper); border:1px solid var(--line); border-top-left-radius:5px; color:var(--espresso)}
+.msg-user .bubble{background:var(--navy); color:#FBF6EE; border-top-right-radius:5px}
+.bubble strong{font-weight:800; color:var(--navy)}
+.msg-user .bubble strong{color:#FFE6B3}
+.msg-actions{display:flex; flex-wrap:wrap; gap:6px; margin-top:6px}
+.msg-btn{
+  border:1px solid #BFD3DA; background:var(--paper); color:var(--navy);
+  border-radius:999px; font-size:.78rem; font-weight:700; padding:6px 11px; min-height:32px;
+  text-decoration:none; display:inline-flex; align-items:center; gap:4px;
+}
+.msg-btn:hover{background:var(--navy-soft)}
+.typing{display:inline-flex; gap:4px; align-items:center; padding:12px 14px}
+.typing i{width:7px; height:7px; border-radius:50%; background:#B5A797; animation:blink 1s infinite}
+.typing i:nth-child(2){animation-delay:.15s}
+.typing i:nth-child(3){animation-delay:.3s}
+@keyframes blink{0%,80%,100%{opacity:.25; transform:translateY(0)} 40%{opacity:1; transform:translateY(-2px)}}
+.chip-row{display:flex; flex-wrap:wrap; gap:6px; padding:10px 12px 4px; border-top:1px solid var(--line); background:var(--paper)}
+.chip{
+  border:1px solid #D9CBBA; background:var(--cream); color:var(--espresso);
+  border-radius:999px; font-size:.78rem; font-weight:600; padding:7px 11px; min-height:34px;
+  line-height:1.3; text-align:left;
+}
+.chip:hover{background:var(--navy-soft); border-color:#BFD3DA; color:var(--navy)}
+.chat-form{display:flex; gap:8px; padding:8px 12px 4px; background:var(--paper)}
+.chat-form input{
+  flex:1 1 auto; min-width:0; border:1.5px solid var(--line); background:#fff;
+  border-radius:999px; padding:10px 14px; font-size:.9rem;
+}
+.chat-form input:focus{border-color:var(--navy); outline:none; box-shadow:0 0 0 3px rgba(27,59,75,.14)}
+.chat-form .btn{padding:10px 16px; flex:none}
+.chat-card > .note{padding:6px 14px 12px; margin:0; background:var(--paper)}
+.side-card ul{padding-left:18px; margin:6px 0 0; font-size:.86rem; color:#4A3A2F}
+.side-card li{margin-bottom:6px}
+.side-stat{display:flex; gap:8px; flex-wrap:wrap; margin:10px 0 2px}
+.side-stat span{background:var(--navy-soft); color:var(--navy); border-radius:10px; padding:6px 10px; font-size:.78rem; font-weight:700}
+
+/* ===== TAB 3 : PROMO ===== */
+.promo-grid{display:grid; grid-template-columns:minmax(0,1fr); gap:14px; align-items:start}
+.field{display:block; margin-bottom:14px}
+.field > .f-label{display:flex; align-items:center; justify-content:space-between; gap:8px; font-size:.8rem; font-weight:800; color:var(--espresso); margin-bottom:6px; letter-spacing:.01em}
+.field > .f-label .opt{font-weight:600; color:var(--muted); font-size:.72rem}
+.seg-group{display:flex; flex-wrap:wrap; gap:6px}
+.seg{
+  border:1.5px solid var(--line); background:var(--paper); color:var(--ink);
+  border-radius:12px; padding:8px 12px; font-size:.82rem; font-weight:700; min-height:40px;
+  display:inline-flex; align-items:center; gap:5px; line-height:1.25;
+  transition:background .12s ease, border-color .12s ease, color .12s ease;
+}
+.seg:hover{border-color:#BFD3DA; background:var(--navy-soft)}
+.seg.is-active{background:var(--navy); border-color:var(--navy); color:#FBF6EE; box-shadow:0 3px 10px rgba(27,59,75,.2)}
+.seg[data-tone].is-active{background:var(--terra); border-color:var(--terra); box-shadow:0 3px 10px rgba(196,103,63,.22)}
+.input,.select,.textarea{
+  width:100%; border:1.5px solid var(--line); background:#fff; border-radius:12px;
+  padding:10px 12px; font-size:.9rem; min-height:44px;
+}
+.textarea{resize:vertical; min-height:72px; line-height:1.55}
+.input:focus,.select:focus,.textarea:focus{border-color:var(--navy); outline:none; box-shadow:0 0 0 3px rgba(27,59,75,.14)}
+.promo-output-card{position:sticky; top:78px}
+.promo-meta-row{display:flex; flex-wrap:wrap; gap:6px; align-items:center; margin-bottom:10px}
+.promo-output{
+  margin:0; background:var(--cream); border:1px solid var(--line); border-radius:14px;
+  padding:14px 14px; font-family:var(--sans); font-size:.9rem; line-height:1.7;
+  white-space:pre-wrap; word-break:keep-all; overflow-wrap:anywhere;
+  color:var(--espresso); min-height:200px; max-height:56vh; overflow-y:auto;
+  user-select:text; -webkit-user-select:text;
+}
+.promo-actions{display:flex; flex-wrap:wrap; gap:8px; margin-top:12px; align-items:center}
+.copy-status{font-size:.8rem; font-weight:700; color:var(--sage); margin:0}
+.copy-status.is-err{color:#A24A24}
+.promo-hint-list{margin:6px 0 0; padding-left:18px; font-size:.8rem; color:var(--muted); line-height:1.6}
+
+/* ===== TAB 4 : ORDER ===== */
+.order-grid{display:grid; grid-template-columns:minmax(0,1fr); gap:14px; align-items:start}
+.calc-card .people-display{display:flex; align-items:baseline; gap:6px; margin:6px 0 4px}
+.people-display strong{font-family:var(--serif); font-size:2.1rem; line-height:1; color:var(--navy); font-weight:700; font-variant-numeric:tabular-nums}
+.people-display span{font-weight:700; color:var(--navy)}
+.people-display .range-hint{margin-left:auto; font-size:.76rem; font-weight:600; color:var(--muted)}
+input[type=range]{
+  -webkit-appearance:none; appearance:none; width:100%; height:10px; border-radius:999px;
+  background:linear-gradient(90deg, var(--terra) 0%, var(--terra) var(--pct,20%), var(--line) var(--pct,20%), var(--line) 100%);
+  margin:8px 0 16px; outline-offset:8px;
+}
+input[type=range]::-webkit-slider-thumb{
+  -webkit-appearance:none; width:30px; height:30px; border-radius:50%;
+  background:var(--paper); border:4px solid var(--terra);
+  box-shadow:0 3px 10px rgba(44,30,22,.22); cursor:grab;
+}
+input[type=range]::-moz-range-thumb{
+  width:24px; height:24px; border-radius:50%; background:var(--paper); border:4px solid var(--terra);
+  box-shadow:0 3px 10px rgba(44,30,22,.22); cursor:grab;
+}
+.set-options{border:0; padding:0; margin:0 0 12px; display:grid; gap:8px}
+.set-options legend{padding:0; font-size:.8rem; font-weight:800; color:var(--espresso); margin-bottom:6px}
+.set-option{
+  position:relative; display:flex; align-items:center; gap:10px;
+  border:1.5px solid var(--line); background:var(--paper); border-radius:14px;
+  padding:10px 12px; cursor:pointer; transition:border-color .12s ease, background .12s ease;
+}
+.set-option:hover{border-color:#BFD3DA}
+.set-option input{position:absolute; opacity:0; pointer-events:none}
+.set-option .radio-dot{flex:none; width:20px; height:20px; border-radius:50%; border:2px solid #C9BBAA; background:#fff; display:flex; align-items:center; justify-content:center}
+.set-option .radio-dot::after{content:""; width:9px; height:9px; border-radius:50%; background:transparent}
+.set-option:has(input:checked){border-color:var(--navy); background:var(--navy-soft)}
+.set-option:has(input:checked) .radio-dot{border-color:var(--navy)}
+.set-option:has(input:checked) .radio-dot::after{background:var(--navy)}
+.set-option:has(input:focus-visible){outline:3px solid var(--gold); outline-offset:2px}
+.set-body{flex:1 1 auto; min-width:0}
+.set-name{display:block; font-weight:800; font-size:.9rem; color:var(--espresso); line-height:1.35}
+.set-desc{display:block; font-size:.77rem; color:var(--muted); line-height:1.45}
+.set-unit{flex:none; font-weight:800; font-size:.88rem; color:var(--navy); white-space:nowrap; font-variant-numeric:tabular-nums}
+.set-unit small{display:block; font-size:.66rem; color:var(--terra); font-weight:700; text-align:right}
+.estimate{background:linear-gradient(150deg, #17394A 0%, #1B3B4B 55%, #2C1E16 100%); color:#FBF6EE; border-radius:16px; padding:14px 15px}
+.estimate-row{display:flex; justify-content:space-between; gap:10px; font-size:.84rem; color:#D4DFE3; padding:3px 0}
+.estimate-row span:last-child{color:#FBF6EE; font-weight:700; text-align:right}
+.estimate-total{display:flex; justify-content:space-between; align-items:baseline; gap:10px; border-top:1px dashed rgba(251,246,238,.3); margin-top:8px; padding-top:10px; font-size:.9rem; font-weight:700}
+.estimate-total strong{font-family:var(--serif); font-size:1.75rem; font-weight:700; color:#F8D48C; line-height:1.1; font-variant-numeric:tabular-nums}
+.estimate .note{color:#B9C9CF; margin-top:8px}
+
+.field-row{display:grid; grid-template-columns:minmax(0,1fr); gap:10px}
+.field-row label, .order-form > label{display:block; font-size:.8rem; font-weight:800; color:var(--espresso); margin-bottom:10px}
+.field-row label .req, .order-form > label .req{color:var(--terra); margin-left:2px}
+.field-row input, .field-row select{margin-top:5px}
+.form-error{background:var(--terra-soft); border:1px solid #F0C9B3; color:#8E3F1D; font-size:.82rem; font-weight:700; padding:9px 12px; border-radius:12px; margin:0 0 10px}
+.receipt{margin-top:12px; background:var(--sage-soft); border:1px solid #BFD3B7; border-radius:14px; padding:12px 14px}
+.receipt strong{display:block; color:#3E5B38; font-size:.92rem; margin-bottom:4px}
+.receipt p{margin:0 0 6px; font-size:.84rem; color:#3E5B38; line-height:1.55}
+.receipt p:last-child{margin-bottom:0}
+.receipt .r-line{font-weight:700; color:#2E4A29}
+.receipt .r-demo{font-size:.78rem; color:#4E6049}
+.list-head{display:flex; align-items:center; gap:8px; justify-content:space-between; margin-bottom:6px; flex-wrap:wrap}
+.list-head h2{margin:0}
+.count-badge{background:var(--navy-soft); color:var(--navy); border-radius:999px; padding:3px 10px; font-size:.76rem; font-weight:800}
+.order-list-items{display:grid; gap:10px; margin-top:10px}
+.order-item{border:1px solid var(--line); background:var(--cream); border-radius:14px; padding:12px 13px}
+.order-item-top{display:flex; align-items:flex-start; justify-content:space-between; gap:8px}
+.order-item-title{font-weight:800; font-size:.9rem; color:var(--espresso)}
+.order-item-title .num{color:var(--terra); margin-right:4px}
+.order-item-when{font-size:.72rem; color:var(--muted); margin-top:1px}
+.order-item-meta{display:flex; flex-wrap:wrap; gap:6px; margin:8px 0 4px}
+.order-item-meta span{background:var(--paper); border:1px solid var(--line); border-radius:8px; padding:3px 8px; font-size:.76rem; font-weight:600; color:#4A3A2F}
+.order-item-meta span.is-strong{background:var(--navy-soft); border-color:#C7DAE0; color:var(--navy); font-weight:800}
+.order-item-memo{font-size:.8rem; color:var(--muted); margin:4px 0 0; white-space:pre-wrap}
+.order-badge-demo{display:inline-block; font-size:.68rem; font-weight:800; color:#8E3F1D; background:var(--terra-soft); border:1px solid #F0C9B3; border-radius:6px; padding:1px 6px; margin-left:6px; vertical-align:1px}
+.order-del{flex:none; border:1px solid var(--line); background:var(--paper); color:var(--muted); border-radius:999px; font-size:.74rem; font-weight:700; padding:5px 10px; min-height:30px}
+.order-del:hover{color:#8E3F1D; border-color:#F0C9B3; background:var(--terra-soft)}
+.empty-note{border:1px dashed var(--line); border-radius:14px; padding:16px; text-align:center; font-size:.84rem; color:var(--muted); margin-top:10px}
+
+/* ===== FOOTER ===== */
+.site-foot{margin-top:8px; background:linear-gradient(180deg, #2C1E16 0%, #1D130E 100%); color:#E9DCCB}
+.foot-inner{max-width:1120px; margin:0 auto; padding:26px 18px 30px; text-align:center}
+.foot-brand{font-family:var(--serif); font-size:1.3rem; font-weight:700; color:#FBF6EE}
+.foot-brand span{font-family:var(--sans); font-size:.74rem; letter-spacing:.18em; color:#D9A441; font-weight:700; margin-left:6px}
+.foot-cta{font-size:1rem; font-weight:800; color:#F8D48C; margin:10px 0 4px}
+.foot-maker{font-size:.92rem; font-weight:600; margin:0 0 12px; color:#FBF6EE}
+.foot-maker a{color:#F8D48C; text-decoration:underline; text-underline-offset:3px; white-space:nowrap}
+.foot-disc{font-size:.76rem; color:#A99A8B; line-height:1.6; margin:0 auto 8px; max-width:660px}
+.foot-copy{font-size:.72rem; color:#7E7062; margin:0; letter-spacing:.06em}
+
+/* ===== TOAST ===== */
+.toast{
+  position:fixed; left:50%; bottom:22px; transform:translate(-50%, 16px);
+  background:var(--espresso); color:#FBF6EE; border-radius:999px;
+  padding:10px 18px; font-size:.84rem; font-weight:700; z-index:100;
+  box-shadow:0 10px 28px rgba(0,0,0,.28); opacity:0; pointer-events:none;
+  transition:opacity .2s ease, transform .2s ease; max-width:calc(100vw - 28px); text-align:center;
+}
+.toast.is-show{opacity:1; transform:translate(-50%, 0)}
+
+/* ===== DESKTOP ===== */
+@media (min-width: 640px){
+  .wrap{padding:24px 20px 54px}
+  .card{padding:24px 24px}
+  .value-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .taste-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .field-row{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .grid-2{gap:18px}
+  .qr-frame{width:190px; height:190px}
+}
+@media (min-width: 900px){
+  .hero-inner{flex-direction:row; align-items:center; justify-content:space-between; padding:44px 28px 46px; gap:36px}
+  .hero-copy{flex:1 1 auto; min-width:0}
+  .hero-card{flex:0 0 340px; max-width:none}
+  .tabbar-inner{padding:10px 16px; gap:8px}
+  .tab{flex-direction:row; gap:8px; padding:10px 14px; min-height:48px}
+  .tab .tab-ico{font-size:1.15rem}
+  .tab .tab-txt{align-items:flex-start; text-align:left}
+  .tab .tab-txt b{font-size:.9rem}
+  .tab .tab-txt small{display:block; font-size:.68rem; color:var(--muted); font-weight:500}
+  .tab.is-active .tab-txt small{display:block; color:#F0D9AE}
+  .tab:not(.is-active) .tab-txt small{display:block}
+  .grid-2{grid-template-columns:repeat(2,minmax(0,1fr)); gap:20px}
+  .span-2{grid-column:1 / -1}
+  .wrap{padding:28px 24px 60px}
+  .card{padding:26px 26px}
+  .chat-layout{grid-template-columns:minmax(0,1.45fr) minmax(0,1fr); gap:20px}
+  .chat-log{height:520px; max-height:none}
+  .promo-grid{grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr); gap:20px}
+  .order-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:20px}
+  .order-list-card{grid-column:1 / -1}
+  .area-top{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:20px}
+}
+</style>
+</head>
+<body>
+
+<div class="demo-ribbon" role="note"><b>DEMO</b>리봄AI마케팅연구소 소상공인 맞춤형 AI 데모 1호</div>
+
+<header class="hero">
+  <div class="hero-inner">
+    <div class="hero-copy">
+      <div class="eyebrow">사회연대경제를 맛으로 경험하는 공간</div>
+      <h1>카페마주 <span class="en">CAFE MAJU</span></h1>
+      <p class="tagline">공정무역 커피 &amp; 사회연대경제기업 베이커리·디저트</p>
+      <p class="hero-desc">경기도 광명시 오리로 645 · 광명시사회연대경제혁신센터 마주(MAJU) 1층 · 운영 올솔루션사회적협동조합</p>
+      <div class="hero-cta">
+        <a class="btn btn-cream" href="tel:0312626645">📞 전화 걸기 · 031-262-6645</a>
+        <button class="btn btn-ghost" type="button" data-goto="chat">💬 AI 점장에게 묻기</button>
+      </div>
+    </div>
+    <aside class="hero-card" aria-label="실시간 영업 상태">
+      <div class="hero-card-label">지금 카페마주는</div>
+      <span class="status-pill is-soon" id="heroStatusPill"><i class="dot"></i>확인 중…</span>
+      <p class="hero-status-text" id="heroStatusText">영업 상태를 확인하고 있어요…</p>
+      <p class="hero-clock" id="heroClock"></p>
+    </aside>
+  </div>
+</header>
+
+<nav class="tabbar" aria-label="데모 메뉴">
+  <div class="tabbar-inner" role="tablist" aria-label="카페마주 데모 탭">
+    <button class="tab is-active" type="button" role="tab" id="tab-home" aria-controls="panel-home" aria-selected="true" data-tab="home">
+      <span class="tab-ico" aria-hidden="true">☕</span>
+      <span class="tab-txt"><b>카페 안내</b><small>QR 명함</small></span>
+    </button>
+    <button class="tab" type="button" role="tab" id="tab-chat" aria-controls="panel-chat" aria-selected="false" data-tab="chat" tabindex="-1">
+      <span class="tab-ico" aria-hidden="true">💬</span>
+      <span class="tab-txt"><b>AI 점장</b><small>24시간 상담</small></span>
+    </button>
+    <button class="tab" type="button" role="tab" id="tab-promo" aria-controls="panel-promo" aria-selected="false" data-tab="promo" tabindex="-1">
+      <span class="tab-ico" aria-hidden="true">📣</span>
+      <span class="tab-txt"><b>홍보문</b><small>AI 생성기</small></span>
+    </button>
+    <button class="tab" type="button" role="tab" id="tab-order" aria-controls="panel-order" aria-selected="false" data-tab="order" tabindex="-1">
+      <span class="tab-ico" aria-hidden="true">🧁</span>
+      <span class="tab-txt"><b>단체주문</b><small>계산·접수</small></span>
+    </button>
+  </div>
+</nav>
+
+<main class="wrap">
+
+  <!-- ================= TAB 1 : 카페 안내 & QR 명함 ================= -->
+  <section class="panel" id="panel-home" role="tabpanel" aria-labelledby="tab-home" tabindex="0">
+    <div class="grid-2">
+
+      <!-- 실시간 영업 상태 -->
+      <article class="card span-2" id="statusCard">
+        <div class="card-head">
+          <h2>🕘 실시간 영업 안내</h2>
+          <span class="badge badge-soft">브라우저 시각 · 한국시간(KST) 기준 자동 표시</span>
+        </div>
+        <div class="status-big-wrap">
+          <span class="status-pill is-soon" id="statusPillBig"><i class="dot"></i>확인 중…</span>
+          <p class="status-msg" id="statusMsgBig">영업 상태를 확인하고 있어요…</p>
+        </div>
+        <p class="status-clock" id="statusClockBig"></p>
+        <div class="schedule" id="scheduleList" aria-label="요일별 영업시간">
+          <div class="schedule-row" data-day="1"><span class="s-day">월요일</span><span class="s-time">09:00 ~ 21:00</span></div>
+          <div class="schedule-row" data-day="2"><span class="s-day">화요일</span><span class="s-time">09:00 ~ 21:00</span></div>
+          <div class="schedule-row" data-day="3"><span class="s-day">수요일</span><span class="s-time">09:00 ~ 21:00</span></div>
+          <div class="schedule-row" data-day="4"><span class="s-day">목요일</span><span class="s-time">09:00 ~ 21:00</span></div>
+          <div class="schedule-row" data-day="5"><span class="s-day">금요일</span><span class="s-time">09:00 ~ 21:00</span></div>
+          <div class="schedule-row" data-day="6"><span class="s-day">토요일</span><span class="s-time">09:00 ~ 18:00</span></div>
+          <div class="schedule-row" data-day="0"><span class="s-day">일요일 · 법정공휴일</span><span class="s-time">휴관</span></div>
+        </div>
+        <p class="note">※ 임시공휴일·매장 사정에 따라 영업시간이 달라질 수 있어요. 방문 전 전화로 확인하시면 더 정확해요.</p>
+      </article>
+
+      <!-- 카페마주 이야기 -->
+      <article class="card">
+        <div class="card-head">
+          <h2>🌱 카페마주 이야기</h2>
+          <span class="badge badge-soft">공정무역 · 가치소비</span>
+        </div>
+        <p class="story-text">카페마주(CAFE MAJU)는 광명시사회연대경제혁신센터 <strong>‘마주’</strong> 1층에 있는 카페예요. 공정무역 커피와 사회연대경제기업의 베이커리·디저트를 한 자리에서 만나며, <strong>사회연대경제를 맛으로 경험하는 공간</strong>을 지향해요. 운영은 올솔루션사회적협동조합이 맡고 있어요.</p>
+        <div class="value-grid">
+          <div class="value-tile">
+            <span class="value-ico" aria-hidden="true">☕</span>
+            <div><b>공정무역 커피</b><span>생산자에게 정당한 대가가 돌아가도록 거래한 원두로 한 잔씩 내려요.</span></div>
+          </div>
+          <div class="value-tile">
+            <span class="value-ico" aria-hidden="true">🥐</span>
+            <div><b>가치소비 베이커리</b><span>사회연대경제기업이 만든 베이커리와 디저트를 함께 준비해요.</span></div>
+          </div>
+          <div class="value-tile">
+            <span class="value-ico" aria-hidden="true">🏠</span>
+            <div><b>마주하는 공간</b><span>1층 카페부터 2층 라운지, 3·4층 교육·행사 공간, 옥상 정원까지.</span></div>
+          </div>
+        </div>
+      </article>
+
+      <!-- 오시는 길 & 연락 -->
+      <article class="card">
+        <div class="card-head">
+          <h2>📍 오시는 길 · 연락</h2>
+        </div>
+        <ul class="info-list">
+          <li><span class="i-ico" aria-hidden="true">🏠</span><div><b>주소</b><span class="v" id="addrText">경기도 광명시 오리로 645(하안동 305-5), 광명시사회연대경제혁신센터 마주(MAJU) 1층</span></div></li>
+          <li><span class="i-ico" aria-hidden="true">☎️</span><div><b>카페마주 전화</b><span class="v"><a href="tel:0312626645">031-262-6645</a></span></div></li>
+          <li><span class="i-ico" aria-hidden="true">🏢</span><div><b>마주센터 대표 전화</b><span class="v"><a href="tel:0226806775">02-2680-6775</a></span></div></li>
+          <li><span class="i-ico" aria-hidden="true">🕘</span><div><b>운영시간</b><span class="v">월~금 09:00~21:00 / 토 09:00~18:00 (일요일·법정공휴일 휴관)</span></div></li>
+          <li><span class="i-ico" aria-hidden="true">🤝</span><div><b>운영</b><span class="v">올솔루션사회적협동조합</span></div></li>
+        </ul>
+        <div class="btn-row">
+          <a class="btn btn-navy" href="tel:0312626645">📞 전화 걸기</a>
+          <a class="btn btn-line" href="https://map.naver.com/p/search/%EC%B9%B4%ED%8E%98%EB%A7%88%EC%A3%BC%20%EA%B4%91%EB%AA%85" target="_blank" rel="noopener noreferrer">🗺️ 네이버지도</a>
+          <a class="btn btn-line" href="https://map.kakao.com/?q=%EC%B9%B4%ED%8E%98%EB%A7%88%EC%A3%BC%20%EA%B4%91%EB%AA%85" target="_blank" rel="noopener noreferrer">🗺️ 카카오맵</a>
+          <button class="btn btn-line" type="button" id="addrCopyBtn">📋 주소 복사</button>
+        </div>
+        <p class="note">지도 앱 검색어: <strong>카페마주 광명</strong> · 주차 가능 여부는 마주센터(02-2680-6775)로 확인해 주세요.</p>
+      </article>
+
+      <!-- QR 명함 -->
+      <article class="card">
+        <div class="card-head">
+          <h2>📱 QR 명함</h2>
+          <span class="badge badge-gold">테이블 · 명함 부착용</span>
+        </div>
+        <div class="qr-wrap">
+          <div class="qr-frame" id="qrFrame">
+            <img id="qrImg" src="assets/qr.png" alt="카페마주 데모 웹앱으로 연결되는 QR 코드" width="172" height="172">
+          </div>
+          <div class="qr-body">
+            <a class="qr-url" id="qrUrl" href="https://daeyongchoi.github.io/cafe-maju-demo/" target="_blank" rel="noopener noreferrer">https://daeyongchoi.github.io/cafe-maju-demo/</a>
+            <p class="qr-tip">카메라로 QR을 스캔하면 카페 안내 · 24시간 AI 점장 상담 · 단체주문 계산기까지 한 번에 열려요.</p>
+            <div class="btn-row">
+              <button class="btn btn-navy btn-mini" type="button" id="qrCopyBtn" style="min-height:40px; padding:8px 14px; font-size:.82rem">🔗 링크 복사</button>
+            </div>
+            <p class="note" id="qrCopyStatus" aria-live="polite"></p>
+          </div>
+        </div>
+      </article>
+
+      <!-- 공간 안내 -->
+      <article class="card">
+        <div class="card-head">
+          <h2>🏢 마주센터 1층~옥상 공간 안내</h2>
+        </div>
+        <ol class="floor-list">
+          <li class="floor-item is-focus">
+            <span class="floor-tag">1층</span>
+            <div><div class="floor-name">카페마주 (CAFE MAJU)</div><div class="floor-desc">파란 바다색 의자, 아늑한 다락방 좌석, 폭신한 쿠션 ‘도란도란 자리’가 있는 카페 공간</div></div>
+          </li>
+          <li class="floor-item">
+            <span class="floor-tag">2층</span>
+            <div><div class="floor-name">마주스토어 · 창가 카페 라운지</div><div class="floor-desc">창가를 따라 앉을 수 있는 카페 라운지가 있는 층</div></div>
+          </li>
+          <li class="floor-item">
+            <span class="floor-tag">3층</span>
+            <div><div class="floor-name">마주문센</div><div class="floor-desc">교육 · 협업 공간 (워크숍·회의·단체주문에 잘 어울려요)</div></div>
+          </li>
+          <li class="floor-item">
+            <span class="floor-tag">4층</span>
+            <div><div class="floor-name">마주그라운드</div><div class="floor-desc">포럼 · 행사 공간</div></div>
+          </li>
+          <li class="floor-item">
+            <span class="floor-tag">옥상</span>
+            <div><div class="floor-name">햇빛마주</div><div class="floor-desc">태양광 미니정원이 있는 옥상 공간</div></div>
+          </li>
+        </ol>
+        <p class="note">층별 이용 시간·개방 여부는 센터 행사 일정에 따라 달라질 수 있어요.</p>
+      </article>
+
+      <!-- 공간 취향 안내 -->
+      <article class="card">
+        <div class="card-head">
+          <h2>🪑 공간 취향 안내</h2>
+          <span class="badge badge-soft">오늘의 자리 고르기</span>
+        </div>
+        <div class="taste-grid">
+          <div class="taste-card">
+            <span class="t-ico" aria-hidden="true">🪜</span>
+            <b>혼자 조용히</b>
+            <span>아늑한 <strong>다락방 좌석</strong> — 눈에 덜 띄어 혼자 집중하기 좋아요.</span>
+          </div>
+          <div class="taste-card">
+            <span class="t-ico" aria-hidden="true">🛋️</span>
+            <b>편하게 오래</b>
+            <span>폭신한 쿠션의 <strong>‘도란도란 자리’</strong> — 수다 떠는 자리로도, 혼자 쉬는 자리로도 좋아요.</span>
+          </div>
+          <div class="taste-card">
+            <span class="t-ico" aria-hidden="true">🪟</span>
+            <b>창가에서</b>
+            <span><strong>2층 마주스토어 창가 카페 라운지</strong> — 창가 자리에서 여유롭게 한 잔.</span>
+          </div>
+        </div>
+        <p class="note">좌석·콘센트 위치는 매장 사정에 따라 달라질 수 있어요. 1층에는 파란 바다색 의자도 있어요.</p>
+      </article>
+
+      <!-- 대표 메뉴 (예시) -->
+      <article class="card">
+        <div class="card-head">
+          <h2>🥐 대표 메뉴 &amp; 모닝세트</h2>
+          <span class="badge badge-sample">예시 데이터 · 납품 시 실제 메뉴판으로 교체</span>
+        </div>
+        <ul class="menu-list">
+          <li class="menu-item">
+            <div class="menu-main"><div class="menu-name">공정무역 아메리카노</div><div class="menu-desc">공정무역 원두로 내린 기본 커피</div></div>
+            <div class="menu-price">4,000원<small>예시</small></div>
+          </li>
+          <li class="menu-item">
+            <div class="menu-main"><div class="menu-name">카페라떼</div><div class="menu-desc">공정무역 에스프레소와 부드러운 우유</div></div>
+            <div class="menu-price">4,500원<small>예시</small></div>
+          </li>
+          <li class="menu-item">
+            <div class="menu-main"><div class="menu-name">바닐라라떼</div><div class="menu-desc">달콤한 바닐라 향의 라떼</div></div>
+            <div class="menu-price">5,000원<small>예시</small></div>
+          </li>
+          <li class="menu-item">
+            <div class="menu-main"><div class="menu-name">사회연대경제기업 베이커리 스콘</div><div class="menu-desc">사회연대경제기업이 만든 베이커리·디저트</div></div>
+            <div class="menu-price">3,500원<small>예시</small></div>
+          </li>
+          <li class="menu-item">
+            <div class="menu-main"><div class="menu-name">오전 모닝세트<span class="hot">추천</span></div><div class="menu-desc">공정무역 아메리카노 + 스콘·베이커리</div></div>
+            <div class="menu-price">6,500원<small>예시</small></div>
+          </li>
+        </ul>
+        <p class="note"><strong>정직한 안내:</strong> 위 메뉴 이름·가격·구성은 데모용 예시 데이터예요. 실제 메뉴와 가격은 납품 시 사장님의 실제 메뉴판으로 교체하며, 그 전에는 카페마주(031-262-6645)로 확인해 주세요.</p>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- ================= TAB 2 : 24시간 AI 점장 상담 ================= -->
+  <section class="panel" id="panel-chat" role="tabpanel" aria-labelledby="tab-chat" tabindex="0" hidden>
+    <div class="chat-layout">
+      <article class="card chat-card" aria-label="24시간 AI 점장 상담 데모">
+        <div class="chat-head">
+          <div class="avatar" aria-hidden="true">☕</div>
+          <div>
+            <div class="chat-name">마주 AI 점장 <span class="live-dot">24시간</span></div>
+            <div class="chat-sub">데모 시뮬레이션 · 실제 상담원이 아닙니다</div>
+          </div>
+          <button class="btn-mini" type="button" id="chatReset">대화 다시 시작</button>
+        </div>
+        <div class="chat-log" id="chatLog" role="log" aria-live="polite" aria-label="상담 대화 내용"></div>
+        <div class="chip-row" id="chatChips" aria-label="추천 질문">
+          <button class="chip" type="button" data-q="영업시간이 어떻게 돼요?">영업시간이 어떻게 돼요?</button>
+          <button class="chip" type="button" data-q="3층 행사 단체 커피 주문 되나요?">3층 행사 단체 커피 주문 되나요?</button>
+          <button class="chip" type="button" data-q="혼자 작업하기 좋은 자리는?">혼자 작업하기 좋은 자리는?</button>
+          <button class="chip" type="button" data-q="공정무역 원두가 뭔가요?">공정무역 원두가 뭔가요?</button>
+          <button class="chip" type="button" data-q="모닝세트와 디저트 추천해 주세요">모닝세트와 디저트 추천해 주세요</button>
+          <button class="chip" type="button" data-q="2층 마주스토어에도 들고 가도 되나요?">2층 마주스토어에도 들고 가도 되나요?</button>
+        </div>
+        <form class="chat-form" id="chatForm" autocomplete="off">
+          <label class="sr-only" for="chatInput">AI 점장에게 질문 입력</label>
+          <input id="chatInput" type="text" name="q" placeholder="궁금한 걸 자유롭게 물어보세요" maxlength="200" enterkeyhint="send">
+          <button class="btn btn-navy" type="submit">보내기</button>
+        </form>
+        <p class="note">* 실제 납품 시 Gemini 24h AI 챗봇 + 사장님 말투 학습 버전으로 연결됩니다</p>
+      </article>
+
+      <aside class="card side-card">
+        <div class="card-head">
+          <h2>💡 이 AI 점장은 이렇게 동작해요</h2>
+          <span class="badge badge-sample">DEMO 시뮬레이션</span>
+        </div>
+        <p class="muted" style="margin-bottom:6px">사장님 대신 반복 질문에 <strong>0.2초</strong> 만에 답하는 스마트 상담 챗봇 UI예요. 외부 AI API를 호출하지 않고 브라우저 안에서 키워드·의도 매칭으로 답해요.</p>
+        <div class="side-stat">
+          <span>⚡ 평균 응답 0.2초</span>
+          <span>💸 API 비용 0원</span>
+          <span>🔒 입력 내용 전송 없음</span>
+        </div>
+        <ul>
+          <li><strong>영업시간·휴관일</strong> — 지금 상태를 실시간 KST로 알려줘요.</li>
+          <li><strong>자리 추천</strong> — 다락방 좌석, 쿠션 자리, 2층 창가 라운지.</li>
+          <li><strong>공정무역·메뉴</strong> — 가치소비 안내와 대표 메뉴(가격은 예시).</li>
+          <li><strong>단체주문</strong> — 3층 마주문센·4층 마주그라운드 행사 문의로 연결.</li>
+          <li><strong>못 알아듣는 질문</strong> — 전화(031-262-6645)와 단체주문 탭으로 친절하게 안내.</li>
+        </ul>
+        <p class="note">이 챗봇은 데모 시뮬레이션이에요. 실제 매장 정보(가격·재고·임시휴무 등)는 카페마주(031-262-6645)로 확인해 주세요.</p>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ================= TAB 3 : 사장님 AI 홍보문 생성기 ================= -->
+  <section class="panel" id="panel-promo" role="tabpanel" aria-labelledby="tab-promo" tabindex="0" hidden>
+    <div class="promo-grid">
+      <article class="card">
+        <div class="card-head">
+          <h2>📣 사장님 AI 홍보문 생성기</h2>
+          <span class="badge badge-sample">30초 완성 · 초안</span>
+        </div>
+        <p class="muted">상황과 말투를 고르면 <strong>인스타그램 · 당근마켓 · 네이버 블로그 · 리뷰 답글</strong> 문구가 바로 완성돼요. 마음에 드는 문구를 복사해 붙여넣기만 하세요.</p>
+
+        <div class="field">
+          <div class="f-label" id="lbl-channel"><span>1. 올릴 채널</span></div>
+          <div class="seg-group" id="channelPills" role="group" aria-labelledby="lbl-channel">
+            <button class="seg is-active" type="button" data-val="instagram" aria-pressed="true">📸 인스타그램</button>
+            <button class="seg" type="button" data-val="danggeun" aria-pressed="false">🥕 당근마켓</button>
+            <button class="seg" type="button" data-val="blog" aria-pressed="false">📝 네이버 블로그</button>
+            <button class="seg" type="button" data-val="review" aria-pressed="false">💌 리뷰 답글</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <div class="f-label" id="lbl-sit"><span>2. 오늘의 상황</span></div>
+          <div class="seg-group" id="situationPills" role="group" aria-labelledby="lbl-sit">
+            <button class="seg is-active" type="button" data-val="morning" aria-pressed="true">🌅 오전 모닝세트</button>
+            <button class="seg" type="button" data-val="event" aria-pressed="false">🏢 3·4층 행사 연계</button>
+            <button class="seg" type="button" data-val="rain" aria-pressed="false">☔ 비 오는 날·추운 날 따뜻한 라떼</button>
+            <button class="seg" type="button" data-val="fair" aria-pressed="false">🌱 공정무역 가치소비 소개</button>
+            <button class="seg" type="button" data-val="review" aria-pressed="false">💌 감사 리뷰 답글</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <div class="f-label" id="lbl-tone"><span>3. 말투</span></div>
+          <div class="seg-group" id="tonePills" role="group" aria-labelledby="lbl-tone">
+            <button class="seg is-active" type="button" data-val="warm" data-tone aria-pressed="true">🤗 다정한 동네카페</button>
+            <button class="seg" type="button" data-val="clean" data-tone aria-pressed="false">📋 깔끔한 공식 안내</button>
+            <button class="seg" type="button" data-val="wit" data-tone aria-pressed="false">😉 따뜻하고 위트 있는 톤</button>
+          </div>
+        </div>
+
+        <div class="field" style="margin-bottom:8px">
+          <label class="f-label" for="promoExtra"><span>4. 오늘 한 줄 추가</span><span class="opt">선택 · 비워도 돼요</span></label>
+          <input class="input" id="promoExtra" type="text" maxlength="70" placeholder="예) 오늘 스콘 갓 구웠어요!">
+        </div>
+
+        <div class="btn-row">
+          <button class="btn btn-terra" type="button" id="promoRefresh">✨ 홍보문 만들기</button>
+          <button class="btn btn-line" type="button" id="promoClear">입력 비우기</button>
+        </div>
+        <p class="note">문구는 옵션을 바꾸면 바로 새로 만들어져요. 가격·할인 정보는 넣지 않았으니, 실제 정책이 정해지면 사장님이 직접 한 줄 추가해 주세요.</p>
+      </article>
+
+      <article class="card promo-output-card">
+        <div class="card-head">
+          <h2>📄 완성된 문구</h2>
+          <div class="promo-meta-row" style="margin:0">
+            <span class="badge badge-soft" id="promoMeta">인스타그램 · 오전 모닝세트 · 다정한 동네카페</span>
+          </div>
+        </div>
+        <pre class="promo-output" id="promoOutput" tabindex="0" aria-label="생성된 홍보 문구"></pre>
+        <div class="promo-actions">
+          <button class="btn btn-navy" type="button" id="promoCopyBtn">📋 원클릭 복사</button>
+          <p class="copy-status" id="promoCopyStatus" aria-live="polite"></p>
+        </div>
+        <ul class="promo-hint-list">
+          <li>손님 후기를 SNS에 소개할 때는 미리 동의를 받아 주세요.</li>
+          <li>주소·영업시간은 실제 정보로 넣었어요. 행사 일정 등 바뀌는 내용은 올리기 전에 한 번 확인하세요.</li>
+          <li>복사가 어려운 환경(일부 인앱 브라우저)에서는 문구를 길게 눌러 직접 선택·복사할 수 있어요.</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <!-- ================= TAB 4 : 단체주문 · 케이터링 문의 ================= -->
+  <section class="panel" id="panel-order" role="tabpanel" aria-labelledby="tab-order" tabindex="0" hidden>
+    <div class="order-grid">
+      <!-- 계산기 -->
+      <article class="card calc-card">
+        <div class="card-head">
+          <h2>🧮 단체주문 견적 계산기</h2>
+          <span class="badge badge-sample">예시 단가</span>
+        </div>
+        <p class="muted">3층 <strong>마주문센</strong>(교육·협업) · 4층 <strong>마주그라운드</strong>(포럼·행사) 행사용 커피·베이커리 단체주문 예상 금액이에요.</p>
+
+        <label for="peopleRange" style="font-size:.8rem; font-weight:800; color:var(--espresso); display:block">인원수</label>
+        <div class="people-display">
+          <strong id="peopleVal">20</strong><span>명</span>
+          <span class="range-hint">5명 ~ 100명</span>
+        </div>
+        <input id="peopleRange" type="range" min="5" max="100" step="1" value="20" aria-valuemin="5" aria-valuemax="100" aria-valuenow="20" aria-label="단체주문 인원수">
+
+        <fieldset class="set-options">
+          <legend>세트 선택</legend>
+          <label class="set-option">
+            <input type="radio" name="setSel" value="americano">
+            <span class="radio-dot" aria-hidden="true"></span>
+            <span class="set-body"><span class="set-name">아메리카노 only</span><span class="set-desc">공정무역 아메리카노 1잔 / 인</span></span>
+            <span class="set-unit">4,000원<small>예시 단가</small></span>
+          </label>
+          <label class="set-option">
+            <input type="radio" name="setSel" value="coffee_dessert" checked>
+            <span class="radio-dot" aria-hidden="true"></span>
+            <span class="set-body"><span class="set-name">커피 + 디저트</span><span class="set-desc">아메리카노 1잔 + 오늘의 베이커리 1개 / 인</span></span>
+            <span class="set-unit">7,500원<small>예시 단가</small></span>
+          </label>
+          <label class="set-option">
+            <input type="radio" name="setSel" value="morning">
+            <span class="radio-dot" aria-hidden="true"></span>
+            <span class="set-body"><span class="set-name">오전 모닝세트</span><span class="set-desc">아메리카노 1잔 + 스콘·베이커리 / 인</span></span>
+            <span class="set-unit">6,500원<small>예시 단가</small></span>
+          </label>
+        </fieldset>
+
+        <div class="estimate" aria-live="polite">
+          <div class="estimate-row"><span>인원</span><span id="estPeople">20명</span></div>
+          <div class="estimate-row"><span>세트</span><span id="estSet">커피 + 디저트</span></div>
+          <div class="estimate-row"><span>단가</span><span id="estUnit">7,500원 × 20명</span></div>
+          <div class="estimate-total"><span>예상 금액</span><strong id="estTotal">150,000원</strong></div>
+          <p class="note">예시 데이터 · 납품 시 실제 메뉴판으로 교체 · 할인·배달 조건은 상담 시 안내해 드려요.</p>
+        </div>
+        <div class="btn-row">
+          <a class="btn btn-line" href="tel:0312626645">📞 실제 주문 문의 · 031-262-6645</a>
+        </div>
+      </article>
+
+      <!-- 접수 폼 -->
+      <article class="card">
+        <div class="card-head">
+          <h2>📝 단체주문 데모 접수</h2>
+          <span class="badge badge-sample">데모 체험용</span>
+        </div>
+        <p class="muted">이 폼은 <strong>데모 체험용</strong>이에요. 실제 주문·결제는 되지 않고, 입력한 내용은 이 브라우저에만 저장돼요.</p>
+        <form id="orderForm" novalidate>
+          <div class="field-row">
+            <label for="ofName">담당자명<span class="req">*</span>
+              <input class="input" id="ofName" type="text" maxlength="20" placeholder="예) 홍길동" autocomplete="name">
+            </label>
+            <label for="ofPhone">연락처<span class="req">*</span>
+              <input class="input" id="ofPhone" type="tel" maxlength="20" placeholder="010-0000-0000" autocomplete="tel">
+            </label>
+          </div>
+          <div class="field-row">
+            <label for="ofSpace">사용 공간
+              <select class="select" id="ofSpace">
+                <option>3층 마주문센</option>
+                <option>4층 마주그라운드</option>
+                <option>1층 카페마주</option>
+                <option>아직 미정</option>
+              </select>
+            </label>
+            <label for="ofWhen">희망 일시 <span style="font-weight:600; color:var(--muted); font-size:.72rem">(선택)</span>
+              <input class="input" id="ofWhen" type="datetime-local">
+            </label>
+          </div>
+          <label for="ofMemo">요청사항 <span style="font-weight:600; color:var(--muted); font-size:.72rem">(선택)</span>
+            <textarea class="textarea" id="ofMemo" rows="2" maxlength="200" placeholder="예) 오전 10시 워크숍, 커피는 10시 30분에 준비돼야 해요"></textarea>
+          </label>
+          <p class="form-error" id="orderError" role="alert" hidden></p>
+          <button class="btn btn-navy btn-block" type="submit" id="orderSubmitBtn">🧁 데모 접수하기</button>
+        </form>
+        <div id="orderReceipt" aria-live="polite"></div>
+        <p class="note">* 실제 납품 시 사장님 구글 시트 + 이메일/카톡 알림으로 자동 연결됩니다</p>
+      </article>
+
+      <!-- 접수 목록 -->
+      <article class="card order-list-card">
+        <div class="list-head">
+          <h2>🗂️ 데모 접수 목록</h2>
+          <span class="count-badge" id="orderCount">0건</span>
+        </div>
+        <p class="note" style="margin-top:0">이 브라우저(localStorage)에만 저장돼요. 새로고침해도 남아 있고, 어디에도 전송되지 않아요.</p>
+        <div class="order-list-items" id="orderList"></div>
+      </article>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-foot">
+  <div class="foot-inner">
+    <div class="foot-brand">카페마주 <span>CAFE MAJU</span></div>
+    <p class="foot-cta">우리 가게 맞춤형으로 바꾸고 싶으신가요?</p>
+    <p class="foot-maker">제작: 리봄AI마케팅연구소 (대표 최대용 · <a href="tel:01075560189">010-7556-0189</a>)</p>
+    <p class="foot-disc">이 페이지는 리봄AI마케팅연구소의 ‘소상공인 맞춤형 AI 데모 1호’입니다. 메뉴·가격·단체주문 단가는 예시 데이터이며, 실제 매장 정보는 카페마주(031-262-6645)에 문의해 주세요.</p>
+    <p class="foot-copy">DEMO · CAFE MAJU × 리봄AI마케팅연구소</p>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  'use strict';
+
+  var $ = function(sel, root){ return (root || document).querySelector(sel); };
+  var $$ = function(sel, root){ return Array.prototype.slice.call((root || document).querySelectorAll(sel)); };
+  var esc = function(s){
+    return String(s).replace(/[&<>"']/g, function(c){
+      return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c];
+    });
+  };
+
+  /* =========================================================
+     0. 공통 설정 (검증된 실제 카페마주 정보)
+     ========================================================= */
+  var CAFE = {
+    name: '카페마주',
+    en: 'CAFE MAJU',
+    phone: '031-262-6645',
+    phoneHref: 'tel:0312626645',
+    centerPhone: '02-2680-6775',
+    centerPhoneHref: 'tel:0226806775',
+    address: '경기도 광명시 오리로 645(하안동 305-5), 광명시사회연대경제혁신센터 마주(MAJU) 1층',
+    addressShort: '광명시 오리로 645, 마주센터 1층',
+    url: 'https://daeyongchoi.github.io/cafe-maju-demo/'
+  };
+
+  var toastTimer = null;
+  function toast(msg){
+    var el = $('#toast');
+    if (!el) return;
+    el.textContent = msg;
+    el.classList.add('is-show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ el.classList.remove('is-show'); }, 2300);
+  }
+
+  /* =========================================================
+     1. 탭 전환
+     ========================================================= */
+  var TABS = ['home', 'chat', 'promo', 'order'];
+  var tabs = $$('.tab');
+  var panels = $$('.panel');
+
+  function activateTab(id, opts){
+    if (TABS.indexOf(id) === -1) id = 'home';
+    tabs.forEach(function(b){
+      var on = b.getAttribute('data-tab') === id;
+      b.classList.toggle('is-active', on);
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
+      b.tabIndex = on ? 0 : -1;
+    });
+    panels.forEach(function(p){
+      var on = p.id === 'panel-' + id;
+      p.hidden = !on;
+      p.classList.toggle('is-active', on);
+    });
+    try { history.replaceState(null, '', '#' + id); } catch(e){}
+    if (opts && opts.scroll) {
+      var panel = document.getElementById('panel-' + id);
+      if (panel && panel.scrollIntoView) panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  }
+
+  tabs.forEach(function(btn, i){
+    btn.addEventListener('click', function(){
+      activateTab(btn.getAttribute('data-tab'), { scroll: true });
+    });
+    btn.addEventListener('keydown', function(e){
+      var dir = 0;
+      if (e.key === 'ArrowRight') dir = 1;
+      else if (e.key === 'ArrowLeft') dir = -1;
+      else if (e.key === 'Home') dir = -TABS.length;
+      else if (e.key === 'End') dir = TABS.length;
+      if (!dir) return;
+      e.preventDefault();
+      var cur = TABS.indexOf(btn.getAttribute('data-tab'));
+      var next = (cur + dir + TABS.length) % TABS.length;
+      var nb = tabs[next];
+      nb.focus();
+      activateTab(nb.getAttribute('data-tab'), { scroll: true });
+    });
+  });
+
+  document.addEventListener('click', function(e){
+    var g = e.target.closest ? e.target.closest('[data-goto]') : null;
+    if (!g) return;
+    var target = g.getAttribute('data-goto');
+    activateTab(target, { scroll: true });
+    if (target === 'chat') {
+      setTimeout(function(){ var inp = $('#chatInput'); if (inp) inp.focus({ preventScroll: true }); }, 350);
+    }
+  });
+
+  /* =========================================================
+     2. 실시간 영업 상태 (KST)
+     ========================================================= */
+  var SCHEDULE = { 1:[540,1260], 2:[540,1260], 3:[540,1260], 4:[540,1260], 5:[540,1260], 6:[540,1080], 0:null };
+  var DAY_SHORT = ['일','월','화','수','목','금','토'];
+  var DAY_LONG = ['일요일','월요일','화요일','수요일','목요일','금요일','토요일'];
+
+  /* 2026~2027 법정공휴일 (임시공휴일·대체공휴일 변경 가능성 있음) */
+  var HOLIDAYS = (function(){
+    var list = [
+      /* 2026 */
+      '2026-01-01',
+      '2026-02-16','2026-02-17','2026-02-18',
+      '2026-03-01','2026-03-02',
+      '2026-05-05',
+      '2026-05-24','2026-05-25',
+      '2026-06-06',
+      '2026-08-15','2026-08-17',
+      '2026-09-24','2026-09-25','2026-09-26',
+      '2026-10-03','2026-10-05',
+      '2026-10-09',
+      '2026-12-25',
+      /* 2027 */
+      '2027-01-01',
+      '2027-02-05','2027-02-06','2027-02-07','2027-02-08',
+      '2027-03-01',
+      '2027-05-05','2027-05-13',
+      '2027-06-06','2027-06-07',
+      '2027-08-15','2027-08-16',
+      '2027-09-14','2027-09-15','2027-09-16',
+      '2027-10-03','2027-10-04',
+      '2027-10-09','2027-10-11',
+      '2027-12-25'
+    ];
+    var set = {};
+    list.forEach(function(d){ set[d] = true; });
+    return set;
+  })();
+
+  function pad2(n){ return (n < 10 ? '0' : '') + n; }
+  function kstNow(){
+    var n = new Date();
+    return new Date(n.getTime() + (n.getTimezoneOffset() + 540) * 60000);
+  }
+  function dateKey(d){
+    return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate());
+  }
+  function hhmm(min){
+    return pad2(Math.floor(min / 60)) + ':' + pad2(min % 60);
+  }
+  function fmtWhen(dayOffset, dateObj, openMin){
+    var label;
+    if (dayOffset === 0) label = '오늘';
+    else if (dayOffset === 1) label = '내일(' + DAY_SHORT[dateObj.getDay()] + ')';
+    else label = (dateObj.getMonth() + 1) + '월 ' + dateObj.getDate() + '일 (' + DAY_SHORT[dateObj.getDay()] + ')';
+    return label + ' ' + hhmm(openMin);
+  }
+
+  function getStatusInfo(){
+    var now = kstNow();
+    var day = now.getDay();
+    var mins = now.getHours() * 60 + now.getMinutes();
+    var isHoliday = !!HOLIDAYS[dateKey(now)];
+    var sched = SCHEDULE[day];
+    var state = 'closed', reason = '', openMin = 0, closeMin = 0;
+
+    if (isHoliday || !sched) {
+      state = 'closed';
+      reason = isHoliday ? '법정공휴일' : '일요일';
+    } else {
+      openMin = sched[0]; closeMin = sched[1];
+      if (mins < openMin) { state = 'closed'; reason = '영업 전'; }
+      else if (mins >= closeMin) { state = 'closed'; reason = '영업 종료'; }
+      else { state = 'open'; }
+    }
+
+    /* 다음 영업일 찾기 */
+    var next = null;
+    var base = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    for (var i = 0; i < 15; i++) {
+      var cand = new Date(base.getFullYear(), base.getMonth(), base.getDate() + i);
+      var cs = SCHEDULE[cand.getDay()];
+      if (!cs || HOLIDAYS[dateKey(cand)]) continue;
+      if (i === 0 && mins >= cs[0]) continue; /* 오늘 오픈 시각이 이미 지났으면 다음 날부터 */
+      next = { offset: i, date: cand, openMin: cs[0] };
+      break;
+    }
+    var nextText = next ? fmtWhen(next.offset, next.date, next.openMin) : '';
+
+    var label, cls, msg;
+    if (state === 'open') {
+      label = '영업 중';
+      cls = 'is-open';
+      var remain = closeMin - mins;
+      var remainText = remain >= 60 ? (Math.floor(remain / 60) + '시간 ' + (remain % 60 ? (remain % 60) + '분 ' : '')) : (remain + '분 ');
+      msg = '지금 영업 중이에요. 오늘 ' + hhmm(closeMin) + '까지 (약 ' + remainText.trim() + ' 남음)';
+    } else if (reason === '영업 전') {
+      label = '영업 전';
+      cls = 'is-soon';
+      msg = '오늘 ' + hhmm(openMin) + '에 문을 열어요. 곧 만나요!';
+    } else if (reason === '영업 종료') {
+      label = '영업 종료';
+      cls = 'is-closed';
+      msg = '오늘 영업이 끝났어요. 다음 영업: ' + nextText;
+    } else {
+      label = (reason === '법정공휴일' ? '휴관일 · 법정공휴일' : '휴관일 · 일요일');
+      cls = 'is-closed';
+      msg = '오늘은 ' + reason + '이라 휴관이에요. 다음 영업: ' + nextText;
+    }
+
+    var clock = '현재 시각 · ' + now.getFullYear() + '년 ' + (now.getMonth() + 1) + '월 ' + now.getDate() + '일 (' + DAY_SHORT[day] + ') ' + hhmm(mins) + ' (KST)';
+    return { now: now, day: day, state: state, label: label, cls: cls, msg: msg, clock: clock, nextText: nextText };
+  }
+
+  function pillHTML(info){
+    return '<i class="dot"></i>' + esc(info.label);
+  }
+
+  function renderStatus(){
+    var info = getStatusInfo();
+    var hp = $('#heroStatusPill'), ht = $('#heroStatusText'), hc = $('#heroClock');
+    if (hp) { hp.className = 'status-pill ' + info.cls; hp.innerHTML = pillHTML(info); }
+    if (ht) ht.textContent = info.msg;
+    if (hc) hc.textContent = info.clock;
+
+    var bp = $('#statusPillBig'), bt = $('#statusMsgBig'), bc = $('#statusClockBig');
+    if (bp) { bp.className = 'status-pill ' + info.cls; bp.innerHTML = pillHTML(info); }
+    if (bt) bt.textContent = info.msg;
+    if (bc) bc.textContent = info.clock;
+
+    $$('#scheduleList .schedule-row').forEach(function(row){
+      row.classList.toggle('is-today', Number(row.getAttribute('data-day')) === info.day);
+    });
+  }
+
+  renderStatus();
+  setInterval(renderStatus, 30000);
+
+  /* =========================================================
+     3. 주소·QR 링크 복사
+     ========================================================= */
+  function fallbackCopy(str){
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = str;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.top = '-1000px';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      ta.setSelectionRange(0, str.length);
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch(e){ ok = false; }
+      document.body.removeChild(ta);
+      return ok;
+    } catch(e){ return false; }
+  }
+
+  function copyToClipboard(str, done){
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(str).then(function(){ done(true); }, function(){
+        done(fallbackCopy(str));
+      });
+      return;
+    }
+    done(fallbackCopy(str));
+  }
+
+  var addrCopyBtn = $('#addrCopyBtn');
+  if (addrCopyBtn) {
+    addrCopyBtn.addEventListener('click', function(){
+      copyToClipboard(CAFE.address, function(ok){
+        toast(ok ? '주소가 복사됐어요 ✓' : '복사가 안 됐어요. 주소를 길게 눌러 복사해 주세요.');
+      });
+    });
+  }
+
+  var qrCopyBtn = $('#qrCopyBtn');
+  if (qrCopyBtn) {
+    qrCopyBtn.addEventListener('click', function(){
+      var status = $('#qrCopyStatus');
+      copyToClipboard(CAFE.url, function(ok){
+        if (status) status.textContent = ok ? '링크가 복사됐어요 ✓' : '자동 복사가 안 됐어요. 위 주소를 길게 눌러 복사해 주세요.';
+        toast(ok ? 'QR 링크가 복사됐어요 ✓' : '주소를 길게 눌러 복사해 주세요.');
+      });
+    });
+  }
+
+  /* QR 이미지가 아직 없을 때를 대비한 안내 */
+  var qrImg = $('#qrImg');
+  if (qrImg) {
+    var qrFallback = function(){
+      var frame = $('#qrFrame');
+      if (frame) frame.innerHTML = '<div class="qr-missing">QR 이미지를 불러오지 못했어요.<br>아래 링크로 접속해 주세요.</div>';
+    };
+    qrImg.addEventListener('error', qrFallback);
+    if (qrImg.complete && qrImg.naturalWidth === 0) qrFallback();
+  }
+  var qrUrl = $('#qrUrl');
+  if (qrUrl) qrUrl.textContent = CAFE.url;
+
+  /* =========================================================
+     4. 24시간 AI 점장 상담 (로컬 인텐트 매칭 · API 호출 없음)
+     ========================================================= */
+  var chatLog = $('#chatLog');
+  var chatForm = $('#chatForm');
+  var chatInput = $('#chatInput');
+
+  var CHAT_ACTIONS = {
+    call: { label: '📞 카페마주 전화 걸기', href: CAFE.phoneHref },
+    callCenter: { label: '🏢 마주센터 전화 걸기', href: CAFE.centerPhoneHref },
+    order: { label: '🧁 단체주문 계산기 열기', act: 'tab', target: 'order' },
+    home: { label: '☕ 카페 안내 보기', act: 'tab', target: 'home' },
+    naver: { label: '🗺️ 네이버지도', href: 'https://map.naver.com/p/search/%EC%B9%B4%ED%8E%98%EB%A7%88%EC%A3%BC%20%EA%B4%91%EB%AA%85', external: true },
+    kakao: { label: '🗺️ 카카오맵', href: 'https://map.kakao.com/?q=%EC%B9%B4%ED%8E%98%EB%A7%88%EC%A3%BC%20%EA%B4%91%EB%AA%85', external: true }
+  };
+
+  function formatRich(text){
+    return esc(text)
+      .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+      .replace(/\n/g, '<br>');
+  }
+
+  function addMessage(who, text, actionKeys){
+    if (!chatLog) return null;
+    var wrap = document.createElement('div');
+    wrap.className = 'msg ' + (who === 'user' ? 'msg-user' : 'msg-bot');
+    var bubble = document.createElement('div');
+    bubble.className = 'bubble';
+    bubble.innerHTML = formatRich(text);
+    wrap.appendChild(bubble);
+
+    if (actionKeys && actionKeys.length) {
+      var acts = document.createElement('div');
+      acts.className = 'msg-actions';
+      actionKeys.forEach(function(key){
+        var a = CHAT_ACTIONS[key];
+        if (!a) return;
+        var el;
+        if (a.href) {
+          el = document.createElement('a');
+          el.className = 'msg-btn';
+          el.href = a.href;
+          if (a.external) { el.target = '_blank'; el.rel = 'noopener noreferrer'; }
+        } else {
+          el = document.createElement('button');
+          el.type = 'button';
+          el.className = 'msg-btn';
+          el.setAttribute('data-act', a.act);
+          el.setAttribute('data-target', a.target);
+        }
+        el.textContent = a.label;
+        acts.appendChild(el);
+      });
+      if (acts.children.length) wrap.appendChild(acts);
+    }
+    chatLog.appendChild(wrap);
+    chatLog.scrollTop = chatLog.scrollHeight;
+    return wrap;
+  }
+
+  function addTyping(){
+    if (!chatLog) return null;
+    var wrap = document.createElement('div');
+    wrap.className = 'msg msg-bot';
+    wrap.setAttribute('data-typing', '1');
+    wrap.innerHTML = '<div class="bubble typing" aria-label="답변 작성 중"><i></i><i></i><i></i></div>';
+    chatLog.appendChild(wrap);
+    chatLog.scrollTop = chatLog.scrollHeight;
+    return wrap;
+  }
+
+  if (chatLog) {
+    chatLog.addEventListener('click', function(e){
+      var btn = e.target.closest ? e.target.closest('[data-act]') : null;
+      if (!btn) return;
+      if (btn.getAttribute('data-act') === 'tab') {
+        var t = btn.getAttribute('data-target');
+        activateTab(t, { scroll: true });
+      }
+    });
+  }
+
+  function normalizeQ(s){
+    return String(s).toLowerCase().replace(/\s+/g, '').replace(/[?.,!~'"“”‘’()]/g, '');
+  }
+
+  function statusLineForChat(){
+    var info = getStatusInfo();
+    return info.msg;
+  }
+
+  var INTENTS = [
+    {
+      id: 'hours',
+      words: ['영업시간','영업','몇시','언제','열어','열리','열었','닫','마감','휴관','휴무','일요일','공휴일','주말','토요일','문열','오픈','시간되','시간돼','운영시간'],
+      reply: function(){
+        var info = getStatusInfo();
+        return {
+          text: '카페마주 영업시간이에요 ☕\n· 월~금 09:00 ~ 21:00\n· 토 09:00 ~ 18:00\n· 일요일 · 법정공휴일 휴관\n\n지금은 **' + info.label + '** — ' + info.msg,
+          actions: ['call', 'home']
+        };
+      }
+    },
+    {
+      id: 'group',
+      words: ['단체','행사','3층','4층','마주문센','마주그라운드','케이터링','워크숍','포럼','세미나','대량','단체주문','커피주문','주문되','주문돼','주문가능','모임','교육장','커피몇','몇잔'],
+      reply: function(){
+        return {
+          text: '네, 가능해요! 3층 **마주문센**(교육·협업)과 4층 **마주그라운드**(포럼·행사)에서 쓰는 단체 커피·베이커리 주문을 받고 있어요.\n\n인원(5~100명)과 세트를 고르면 예상 금액을 바로 계산해 볼 수 있어요. 정확한 금액·할인·배달 조건은 전화(031-262-6645)로 확인해 주세요.',
+          actions: ['order', 'call']
+        };
+      }
+    },
+    {
+      id: 'seat',
+      words: ['혼자','작업','카공','자리','좌석','콘센트','조용','다락방','쿠션','창가','라운지','공부','노트북','집중','분위기','공간','의자'],
+      reply: function(){
+        return {
+          text: '혼자 오셔서 작업하기 좋은 자리를 소개해 드릴게요 🙌\n\n· **1층 다락방 좌석** — 아늑하고 눈에 덜 띄어 혼자 집중하기 좋아요\n· **1층 폭신한 쿠션 ‘도란도란 자리’** — 편하게 앉아 오래 머물기 좋아요\n· **2층 마주스토어 창가 카페 라운지** — 창가 자리에서 조용히 작업하기 좋아요\n\n1층에는 파란 바다색 의자도 있어요. 좌석·콘센트 위치는 매장 사정에 따라 달라질 수 있어요.',
+          actions: ['home']
+        };
+      }
+    },
+    {
+      id: 'fairtrade',
+      words: ['공정무역','원두','생산자','윤리','가치소비','공정','사회연대','사회적경제','사회연대경제','공정무역커피'],
+      reply: function(){
+        return {
+          text: '카페마주의 커피는 **공정무역 커피**예요 🌱\n생산자에게 정당한 대가가 돌아가도록 거래한 원두로, 한 잔의 커피가 생산지 농부의 삶에 보탬이 되는 ‘가치소비’를 경험하는 공간이에요.\n\n베이커리와 디저트도 사회연대경제기업의 제품으로 준비하고 있고, 운영은 올솔루션사회적협동조합이 맡고 있어요.',
+          actions: ['home']
+        };
+      }
+    },
+    {
+      id: 'menu',
+      words: ['모닝세트','모닝','디저트','메뉴','추천','베이커리','스콘','라떼','아메리카노','가격','얼마','비싸','맛있','먹을','음료','커피','마실','빵','케이크','세트','메뉴판','뭐가맛'],
+      reply: function(){
+        return {
+          text: '메뉴는 이렇게 준비돼 있어요 ☕🥐 (데모 예시)\n· 공정무역 아메리카노 4,000원\n· 카페라떼 4,500원\n· 사회연대경제기업 베이커리 스콘 3,500원\n· 오전 모닝세트(아메리카노+스콘) 6,500원\n\n아침에는 모닝세트, 오후에는 공정무역 라떼와 스콘 조합을 추천해요! 다만 가격과 구성은 **데모 예시 데이터**라, 실제 메뉴는 매장·전화(031-262-6645)로 확인해 주세요.',
+          actions: ['call']
+        };
+      }
+    },
+    {
+      id: 'store2f',
+      words: ['2층','마주스토어','들고','포장','테이크아웃','테이크','가져가','스토어','위층','올라가'],
+      reply: function(){
+        return {
+          text: '2층 **마주스토어(창가 카페 라운지)**에도 음료를 들고 올라가실 수 있어요 ☕\n1층에서 주문한 커피를 들고 2층 창가 라운지에서 편하게 즐기시면 돼요.\n\n다만 2층은 매장 운영·행사 일정에 따라 이용 방식이 달라질 수 있으니, 방문 전 매장(031-262-6645)에 한 번 확인해 주세요.',
+          actions: ['call']
+        };
+      }
+    },
+    {
+      id: 'location',
+      words: ['주소','위치','어디','주차','찾아오','오리로','하안동','교통','버스','지하철','가는길','오시는길','약도','몇번출구'],
+      reply: function(){
+        return {
+          text: '위치는 **경기도 광명시 오리로 645(하안동 305-5)**, 광명시사회연대경제혁신센터 **마주(MAJU) 1층**이에요 📍\n네이버지도·카카오맵에서 ‘카페마주 광명’으로 검색하시면 바로 나와요.\n\n주차는 건물·센터 사정에 따라 다를 수 있어 방문 전 마주센터(02-2680-6775)로 확인해 주세요.',
+          actions: ['naver', 'kakao', 'call']
+        };
+      }
+    },
+    {
+      id: 'phone',
+      words: ['전화','번호','연락처','문의처','통화','상담원'],
+      reply: function(){
+        return {
+          text: '카페마주 대표 전화는 **031-262-6645**이고, 마주센터 대표 번호는 **02-2680-6775**예요.\n아래 버튼으로 바로 전화하실 수 있어요.',
+          actions: ['call', 'callCenter']
+        };
+      }
+    },
+    {
+      id: 'wifi',
+      words: ['와이파이','wifi','인터넷','충전','플러그','속도'],
+      reply: function(){
+        return {
+          text: '와이파이·콘센트 이용 가능 여부는 데모에서 확정된 정보가 없어요 🙏\n번거로우시겠지만 매장(031-262-6645)에 확인해 주세요.',
+          actions: ['call']
+        };
+      }
+    },
+    {
+      id: 'rental',
+      words: ['대관','예약','빌리','대여','회의실','강의실','교육장','장소','대여료','공간대여'],
+      reply: function(){
+        return {
+          text: '3층 **마주문센**(교육·협업)과 4층 **마주그라운드**(포럼·행사)가 있어요.\n공간 대관·이용 문의는 마주센터(02-2680-6775)나 카페마주(031-262-6645)로 연락 주세요.\n\n행사용 커피·베이커리 주문은 ‘단체주문’ 탭에서 예상 금액을 계산해 볼 수 있어요.',
+          actions: ['order', 'callCenter', 'call']
+        };
+      }
+    },
+    {
+      id: 'bot',
+      words: ['누구','정체','사람이야','ai야','챗봇','로봇','진짜','인공지능'],
+      reply: function(){
+        return {
+          text: '저는 카페마주를 돕는 **24시간 AI 점장(데모)**이에요 ☕\n실제 상담원이 아니라, 정해진 답변으로 0.2초 만에 답하는 데모 시뮬레이션이에요. 실제 납품 시에는 Gemini AI 챗봇 + 사장님 말투 학습 버전으로 연결돼요.\n\n사람의 도움이 필요하시면 031-262-6645로 전화 주세요.',
+          actions: ['call']
+        };
+      }
+    },
+    {
+      id: 'thanks',
+      words: ['고마','감사','수고','좋네','좋아요','굿','최고','최고예요','잘했'],
+      reply: function(){
+        return {
+          text: '감사합니다! ☕ 카페마주에서 따뜻한 커피 한 잔과 함께 기다릴게요.\n궁금한 게 더 있으면 언제든 물어보세요.',
+          actions: []
+        };
+      }
+    },
+    {
+      id: 'greeting',
+      words: ['안녕','하이','반가','헬로','헬로우'],
+      reply: function(){
+        return {
+          text: '안녕하세요! 카페마주 **24시간 AI 점장**입니다 ☕\n영업시간, 자리, 공정무역 커피, 단체주문… 무엇이든 편하게 물어보세요.',
+          actions: []
+        };
+      }
+    }
+  ];
+
+  function fallbackReply(){
+    return {
+      text: '죄송해요, 데모라 아직 이 질문은 잘 이해하지 못했어요 🙏\n\n이런 걸 물어보시면 바로 답해 드려요:\n· 영업시간 · 자리 추천 · 공정무역 원두 · 메뉴/모닝세트 · 단체주문\n\n자세한 건 카페마주(031-262-6645)로 전화 주시거나 ‘단체주문’ 탭을 확인해 주세요.',
+      actions: ['call', 'order']
+    };
+  }
+
+  function answerFor(text){
+    var q = normalizeQ(text);
+    if (!q) return fallbackReply();
+    var best = null, bestScore = 0;
+    for (var i = 0; i < INTENTS.length; i++) {
+      var it = INTENTS[i], s = 0;
+      for (var j = 0; j < it.words.length; j++) {
+        var w = it.words[j];
+        if (q.indexOf(w) !== -1) s += Math.max(2, w.length);
+      }
+      if (s > bestScore) { bestScore = s; best = it; }
+    }
+    if (best && bestScore >= 2) return best.reply();
+    return fallbackReply();
+  }
+
+  function sendChat(rawText){
+    var text = String(rawText || '').trim();
+    if (!text) return;
+    addMessage('user', text, null);
+    var typing = addTyping();
+    setTimeout(function(){
+      if (typing && typing.parentNode) typing.parentNode.removeChild(typing);
+      var res = answerFor(text);
+      addMessage('bot', res.text, res.actions);
+    }, 200);
+  }
+
+  if (chatForm) {
+    chatForm.addEventListener('submit', function(e){
+      e.preventDefault();
+      if (!chatInput) return;
+      var v = chatInput.value;
+      chatInput.value = '';
+      sendChat(v);
+    });
+  }
+  $$('#chatChips .chip').forEach(function(chip){
+    chip.addEventListener('click', function(){
+      sendChat(chip.getAttribute('data-q'));
+    });
+  });
+  var chatReset = $('#chatReset');
+  if (chatReset) {
+    chatReset.addEventListener('click', function(){
+      initChat();
+      toast('대화를 다시 시작했어요.');
+    });
+  }
+
+  function initChat(){
+    if (!chatLog) return;
+    chatLog.innerHTML = '';
+    var info = getStatusInfo();
+    addMessage('bot',
+      '안녕하세요! 카페마주 **24시간 AI 점장**입니다 ☕\n영업시간, 자리 추천, 공정무역 커피, 단체주문… 무엇이든 편하게 물어보세요.\n\n지금은 **' + info.label + '** — ' + info.msg + '\n아래 추천 질문을 눌러 보셔도 좋아요.',
+      []);
+  }
+  initChat();
+
+  /* =========================================================
+     5. 사장님 AI 홍보문 생성기
+     ========================================================= */
+  var PROMO_CHANNELS = {
+    instagram: { label: '인스타그램', icon: '📸' },
+    danggeun: { label: '당근마켓', icon: '🥕' },
+    blog: { label: '네이버 블로그', icon: '📝' },
+    review: { label: '리뷰 답글', icon: '💌' }
+  };
+  var PROMO_TONES = {
+    warm: { label: '다정한 동네카페' },
+    clean: { label: '깔끔한 공식 안내' },
+    wit: { label: '따뜻하고 위트 있는 톤' }
+  };
+
+  var PROMO_SITUATIONS = {
+    morning: {
+      label: '오전 모닝세트',
+      title: {
+        warm: '광명 하안동 카페마주, 오전 모닝세트로 여는 따뜻한 아침',
+        clean: '[카페마주] 오전 모닝세트 안내',
+        wit: '아침이 부르면 모닝세트 한 판! 카페마주의 하루 시작'
+      },
+      hooks: {
+        warm: '여기, 아침을 조금 더 따뜻하게 시작하는 방법 ☀️',
+        clean: '카페마주의 오전 모닝세트를 소개합니다.',
+        wit: '아침에 커피가 생각났다면, 그건 모닝세트가 부르는 거예요 ☀️'
+      },
+      bodies: {
+        warm: ['공정무역 아메리카노 한 잔에 갓 나온 베이커리를 곁들여 먹는 오전 모닝세트예요.', '출근 전 잠깐, 느긋한 아침 한 자리 모두 좋아요.'],
+        clean: ['공정무역 아메리카노와 사회연대경제기업 베이커리로 구성된 오전 메뉴입니다.', '모닝세트는 오전 시간대에 만나보실 수 있습니다.'],
+        wit: ['공정무역 아메리카노와 베이커리가 한 세트로 손을 잡았어요. 아침 회의도 이기는 기분!', '잠이 덜 깬 눈도 모닝세트 앞에서는 또렷해집니다.']
+      },
+      ctas: {
+        warm: '오늘 아침은 마주센터 1층 카페마주에서 만나요. 구성과 운영 시간은 매장에 문의해 주세요 :)',
+        clean: '구성·운영 시간은 매장(031-262-6645)으로 문의해 주세요. 광명시 오리로 645, 마주센터 1층.',
+        wit: '아침 요정은 오전에만 출근해요. 마주센터 1층에서 기다릴게요!'
+      },
+      replyLine: '아침을 모닝세트로 든든하게 시작하셨다니 기뻐요',
+      tags: ['#카페마주', '#광명카페', '#하안동카페', '#모닝세트', '#공정무역커피', '#광명마주센터', '#아침커피', '#사회연대경제'],
+      danggeunTags: ['#광명하안동', '#카페마주', '#모닝세트']
+    },
+    event: {
+      label: '3·4층 행사 연계',
+      title: {
+        warm: '3층 마주문센·4층 마주그라운드 행사, 커피·베이커리 단체주문은 카페마주와 함께',
+        clean: '[카페마주] 3·4층 행사 연계 단체주문 안내',
+        wit: '행사는 3·4층에서, 커피는 카페마주가 맡을게요'
+      },
+      hooks: {
+        warm: '3층 마주문센·4층 마주그라운드에서 행사 준비 중이시라면 🏢',
+        clean: '마주문센·마주그라운드 행사용 단체주문을 안내합니다.',
+        wit: '회의·워크숍·포럼에 빠질 수 없는 건? 바로 커피죠 ☕'
+      },
+      bodies: {
+        warm: ['카페마주가 회의·워크숍·포럼에 어울리는 커피와 베이커리를 준비해 드려요.', '행사 공간과 같은 마주센터 안에 있어 이동도 간편해요.'],
+        clean: ['교육·협업 공간인 3층 마주문센, 포럼·행사 공간인 4층 마주그라운드와 함께하는 단체 커피·베이커리 주문을 받습니다.', '인원과 일정에 맞춰 세트를 안내해 드립니다.'],
+        wit: ['커피가 도착하면 회의 분위기도 한층 몽글몽글해집니다.', '3층 마주문센, 4층 마주그라운드와 같은 건물이니 타다닥~ 편하게 받아 가세요.']
+      },
+      ctas: {
+        warm: '인원과 희망 시간을 알려주시면 친절하게 안내해 드려요. 문의: 031-262-6645',
+        clean: '단체주문 문의: 031-262-6645 · 광명시 오리로 645, 마주센터 1층',
+        wit: '행사 준비는 마주문센에서, 커피는 카페마주에게! 031-262-6645로 연락 주세요.'
+      },
+      replyLine: '행사 준비에 커피와 베이커리가 도움이 되었다니 보람차요',
+      tags: ['#카페마주', '#마주문센', '#마주그라운드', '#단체주문', '#광명행사', '#워크숍커피', '#포럼', '#광명마주센터'],
+      danggeunTags: ['#광명하안동', '#카페마주', '#단체주문']
+    },
+    rain: {
+      label: '비 오는 날·추운 날 따뜻한 라떼',
+      title: {
+        warm: '비 오는 날에는 카페마주 따뜻한 라떼 한 잔',
+        clean: '[카페마주] 비 오는 날·추운 날 추천 메뉴, 따뜻한 라떼',
+        wit: '비가 와도 출근은 해야 하지만, 라떼는 따뜻하게'
+      },
+      hooks: {
+        warm: '비 오는 날엔, 따뜻한 라떼 한 잔이 최고예요 ☔',
+        clean: '비 오는 날·추운 날에 어울리는 따뜻한 라떼를 안내합니다.',
+        wit: '창밖은 비, 손안은 따뜻한 라떼. 오늘의 정답이에요 ☕'
+      },
+      bodies: {
+        warm: ['공정무역 원두로 내린 카페라떼가 손끝부터 포근하게 데워 드려요.', '창가 자리에 앉아 빗소리를 들으며 잠깐 쉬어 가세요.'],
+        clean: ['공정무역 원두로 내린 카페라떼 등 따뜻한 음료를 준비하고 있습니다.', '2층 마주스토어 창가 카페 라운지에서 여유를 즐겨보세요.'],
+        wit: ['빗방울 소리에 라떼 거품 소리를 더하면, 오늘 오후는 꽤 근사해집니다.', '추운 날엔 라떼 한 잔이 목도리보다 따뜻할지도 몰라요.']
+      },
+      ctas: {
+        warm: '오늘은 카페마주에서 몸도 마음도 따뜻하게 데워 가세요. 월~금 09:00~21:00, 토 09:00~18:00',
+        clean: '영업시간: 월~금 09:00~21:00 / 토 09:00~18:00 (일요일·법정공휴일 휴관) · 문의 031-262-6645',
+        wit: '비 안 맞고 라떼 마시기, 지금이 딱이에요. 마주센터 1층에서 기다릴게요!'
+      },
+      replyLine: '따뜻한 라떼 한 잔이 하루의 위로가 되었다니 다행이에요',
+      tags: ['#카페마주', '#광명카페', '#하안동카페', '#비오는날카페', '#따뜻한라떼', '#공정무역커피', '#카페라떼', '#광명마주센터'],
+      danggeunTags: ['#광명하안동', '#카페마주', '#따뜻한라떼']
+    },
+    fair: {
+      label: '공정무역 가치소비 소개',
+      title: {
+        warm: '커피 한 잔이 누군가의 하루를 바꿉니다 — 공정무역 카페마주',
+        clean: '[카페마주] 공정무역 커피와 사회연대경제 가치소비 안내',
+        wit: '커피 한 잔, 마음까지 리필되는 방법'
+      },
+      hooks: {
+        warm: '커피 한 잔으로 세상을 조금 더 따뜻하게 만들 수 있을까요? 🌱',
+        clean: '카페마주의 공정무역 커피와 가치소비를 소개합니다.',
+        wit: '커피 마시고, 좋은 일도 하고. 일석이조의 맛이에요 😉'
+      },
+      bodies: {
+        warm: ['카페마주는 공정무역 커피와 사회연대경제기업의 베이커리·디저트를 만날 수 있는 공간이에요.', '생산자에게 정당한 대가가 돌아가는 커피, 한 잔의 소비가 누군가의 오늘을 든든하게 합니다.'],
+        clean: ['카페마주는 공정무역 커피와 사회연대경제기업의 베이커리·디저트를 판매합니다.', '운영: 올솔루션사회적협동조합 / 위치: 광명시사회연대경제혁신센터 마주 1층'],
+        wit: ['내가 마신 커피가 생산자에게 정당한 대가로 돌아간다면, 맛도 두 배로 좋아지죠.', '오늘의 소비는 오늘의 취향이자, 내일의 사회를 만드는 작은 선택이에요.']
+      },
+      ctas: {
+        warm: '사회연대경제를 맛으로 경험해 보세요. 마주센터 1층 카페마주에서 기다릴게요.',
+        clean: '문의: 031-262-6645 · 주소: 경기도 광명시 오리로 645, 마주센터 1층',
+        wit: '착한 소비라고 어렵게 생각하지 마세요. 그냥 맛있으면 됩니다 ☕'
+      },
+      replyLine: '공정무역 커피의 가치를 알아봐 주셔서 진심으로 감사해요',
+      tags: ['#카페마주', '#공정무역커피', '#가치소비', '#사회연대경제', '#사회적협동조합', '#광명카페', '#하안동카페', '#광명마주센터'],
+      danggeunTags: ['#광명하안동', '#카페마주', '#공정무역커피']
+    },
+    review: {
+      label: '감사 리뷰 답글',
+      title: {
+        warm: '고객님이 남겨 주신 따뜻한 후기 한 줄',
+        clean: '[카페마주] 고객 후기 감사드립니다',
+        wit: '우리 커피, 후기로도 맛있나요?'
+      },
+      hooks: {
+        warm: '고객님이 남겨 주신 후기를 마음에 오래 새겼어요 💌',
+        clean: '카페마주를 찾아 주신 고객님의 후기를 소개합니다.',
+        wit: '이 후기, 커피보다 더 큰 힘이 돼요 ☕'
+      },
+      bodies: {
+        warm: ['한 줄의 후기가 오늘 커피를 내리는 손에 큰 힘이 됐어요.', '다음에 오실 때에도 정성껏 한 잔 내려 드릴게요.'],
+        clean: ['남겨 주신 후기는 매장 운영과 서비스 개선에 큰 도움이 됩니다.', '앞으로도 정성껏 준비하겠습니다.'],
+        wit: ['원두 갈 때도 기분 좋게 갈았어요. 후기 감사합니다!', '다음에는 한 잔 더 반갑게 맞이할게요.']
+      },
+      ctas: {
+        warm: '언제든 편하게 다시 들러 주세요. 카페마주 드림',
+        clean: '카페마주 · 광명시 오리로 645, 마주센터 1층 · 031-262-6645',
+        wit: '또 놀러 오세요! 카페마주 드림 ☕'
+      },
+      replyLine: '남겨 주신 후기 한 줄 한 줄 마음에 잘 새겼어요',
+      tags: ['#카페마주', '#고객후기', '#광명카페', '#하안동카페', '#공정무역커피', '#광명마주센터', '#카페추천', '#감사합니다'],
+      danggeunTags: ['#광명하안동', '#카페마주', '#카페추천']
+    }
+  };
+
+  var promoState = { channel: 'instagram', situation: 'morning', tone: 'warm', extra: '' };
+  var promoOutput = $('#promoOutput');
+  var promoMeta = $('#promoMeta');
+  var promoCopyStatus = $('#promoCopyStatus');
+  var promoExtra = $('#promoExtra');
+
+  function cleanExtra(raw){
+    var s = String(raw || '').trim().replace(/\s+/g, ' ');
+    if (!s) return '';
+    if (!/[.!?~…ㅎㅋ)$]$/.test(s)) s += '!';
+    return s;
+  }
+
+  function buildReply(tone, sit, extra){
+    var scenes = {
+      warm: '안녕하세요, 고객님 :) 카페마주를 찾아 주시고 따뜻한 후기 남겨 주셔서 진심으로 감사드려요. ' + sit.replyLine + '.' + (extra ? ' ' + extra : '') + ' 다음에 오실 때에도 기분 좋은 한 잔으로 보답할게요. 편안한 하루 보내세요!',
+      clean: '카페마주를 이용해 주셔서 감사합니다. 남겨 주신 후기는 더 나은 서비스에 큰 도움이 됩니다. ' + sit.replyLine + '.' + (extra ? ' ' + extra : '') + ' 다음 방문 때에도 정성껏 모시겠습니다.',
+      wit: '고객님, 이런 칭찬은 커피보다 더 큰 힘이 돼요 ☕ ' + sit.replyLine + '!' + (extra ? ' ' + extra : '') + ' 또 놀러 와 주세요. 카페마주 드림'
+    };
+    return scenes[tone];
+  }
+
+  function buildPromo(st){
+    var ch = st.channel;
+    var sit = PROMO_SITUATIONS[st.situation] || PROMO_SITUATIONS.morning;
+    var tone = st.tone;
+    var extra = cleanExtra(st.extra);
+    var meta = PROMO_CHANNELS[ch].label + ' · ' + sit.label + ' · ' + PROMO_TONES[tone].label;
+
+    if (ch === 'review') {
+      return { text: buildReply(tone, sit, extra), meta: meta };
+    }
+
+    var hook = sit.hooks[tone];
+    var body = sit.bodies[tone];
+    var cta = sit.ctas[tone];
+    var parts;
+
+    if (ch === 'instagram') {
+      parts = [hook, body.join('\n'), cta];
+      if (extra) parts.push('✨ ' + extra);
+      parts.push(sit.tags.slice(0, 8).join(' '));
+      parts.push('📍 광명시 오리로 645, 마주센터 1층');
+      return { text: parts.join('\n\n'), meta: meta };
+    }
+    if (ch === 'danggeun') {
+      var block = hook + '\n' + body.join('\n') + (extra ? '\n✨ ' + extra : '');
+      parts = ['광명 하안동 이웃님들께 ☕', block, cta, '📍 광명시 오리로 645, 마주센터 1층', sit.danggeunTags.join(' ')];
+      return { text: parts.join('\n\n'), meta: meta };
+    }
+    /* blog */
+    parts = ['제목: ' + sit.title[tone], hook, body.join('\n')];
+    if (extra) parts.push('오늘의 한 줄: ' + extra);
+    parts.push('📍 카페마주 | 경기도 광명시 오리로 645(하안동 305-5), 광명시사회연대경제혁신센터 마주(MAJU) 1층\n🕘 월~금 09:00~21:00 / 토 09:00~18:00 / 일요일·법정공휴일 휴관\n📞 031-262-6645');
+    parts.push(cta);
+    parts.push(sit.tags.slice(0, 6).join(' '));
+    return { text: parts.join('\n\n'), meta: meta };
+  }
+
+  function renderPromo(){
+    promoState.extra = promoExtra ? promoExtra.value : '';
+    var res = buildPromo(promoState);
+    if (promoOutput) promoOutput.textContent = res.text;
+    if (promoMeta) promoMeta.textContent = res.meta + ' · ' + res.text.length + '자';
+    if (promoCopyStatus) { promoCopyStatus.textContent = ''; promoCopyStatus.classList.remove('is-err'); }
+  }
+
+  function bindPills(containerSel, key){
+    var root = $(containerSel);
+    if (!root) return;
+    $$('[data-val]', root).forEach(function(btn){
+      btn.addEventListener('click', function(){
+        $$('[data-val]', root).forEach(function(b){
+          var on = b === btn;
+          b.classList.toggle('is-active', on);
+          b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        });
+        promoState[key] = btn.getAttribute('data-val');
+        renderPromo();
+      });
+    });
+  }
+  bindPills('#channelPills', 'channel');
+  bindPills('#situationPills', 'situation');
+  bindPills('#tonePills', 'tone');
+
+  if (promoExtra) promoExtra.addEventListener('input', renderPromo);
+  var promoRefresh = $('#promoRefresh');
+  if (promoRefresh) promoRefresh.addEventListener('click', function(){
+    renderPromo();
+    toast('홍보문을 새로 만들었어요 ✨');
+  });
+  var promoClear = $('#promoClear');
+  if (promoClear) promoClear.addEventListener('click', function(){
+    if (promoExtra) promoExtra.value = '';
+    renderPromo();
+    toast('추가 입력을 비웠어요.');
+  });
+
+  function selectNodeText(el){
+    try {
+      var range = document.createRange();
+      range.selectNodeContents(el);
+      var sel = window.getSelection();
+      sel.removeAllRanges();
+      sel.addRange(range);
+      return true;
+    } catch(e){ return false; }
+  }
+
+  var promoCopyBtn = $('#promoCopyBtn');
+  if (promoCopyBtn) {
+    promoCopyBtn.addEventListener('click', function(){
+      var text = promoOutput ? promoOutput.textContent : '';
+      var ch = PROMO_CHANNELS[promoState.channel].label;
+      copyToClipboard(text, function(ok){
+        if (ok) {
+          if (promoCopyStatus) { promoCopyStatus.classList.remove('is-err'); promoCopyStatus.textContent = '복사됐어요 ✓ ' + ch + '에 붙여넣어 보세요.'; }
+          toast('홍보문이 복사됐어요 ✓');
+        } else {
+          var selected = promoOutput ? selectNodeText(promoOutput) : false;
+          if (promoCopyStatus) { promoCopyStatus.classList.add('is-err'); promoCopyStatus.textContent = selected ? '자동 복사가 안 됐어요. 문구가 선택됐으니 길게 눌러 복사해 주세요.' : '자동 복사가 안 됐어요. 문구를 길게 눌러 직접 복사해 주세요.'; }
+          toast('문구를 길게 눌러 복사해 주세요.');
+        }
+      });
+    });
+  }
+
+  renderPromo();
+
+  /* =========================================================
+     6. 단체주문 계산기 · 데모 접수 (localStorage)
+     ========================================================= */
+  var SETS = {
+    americano: { label: '아메리카노 only', unit: 4000, desc: '공정무역 아메리카노 1잔 / 인' },
+    coffee_dessert: { label: '커피 + 디저트', unit: 7500, desc: '아메리카노 1잔 + 오늘의 베이커리 1개 / 인' },
+    morning: { label: '오전 모닝세트', unit: 6500, desc: '아메리카노 1잔 + 스콘·베이커리 / 인' }
+  };
+
+  var orderState = { people: 20, setKey: 'coffee_dessert' };
+  var peopleRange = $('#peopleRange');
+
+  function won(n){ return Number(n).toLocaleString('ko-KR') + '원'; }
+
+  function renderEstimate(){
+    var set = SETS[orderState.setKey] || SETS.coffee_dessert;
+    var people = orderState.people;
+    var total = people * set.unit;
+    if ($('#peopleVal')) $('#peopleVal').textContent = String(people);
+    if ($('#estPeople')) $('#estPeople').textContent = people + '명';
+    if ($('#estSet')) $('#estSet').textContent = set.label;
+    if ($('#estUnit')) $('#estUnit').textContent = won(set.unit) + ' × ' + people + '명';
+    if ($('#estTotal')) $('#estTotal').textContent = won(total);
+    if (peopleRange) {
+      var min = Number(peopleRange.min), max = Number(peopleRange.max);
+      var pct = Math.round(((people - min) / (max - min)) * 100);
+      peopleRange.style.setProperty('--pct', pct + '%');
+      peopleRange.setAttribute('aria-valuenow', String(people));
+      peopleRange.setAttribute('aria-valuetext', people + '명');
+    }
+  }
+
+  if (peopleRange) {
+    peopleRange.addEventListener('input', function(){
+      orderState.people = Number(peopleRange.value) || 5;
+      renderEstimate();
+    });
+  }
+  $$('input[name="setSel"]').forEach(function(r){
+    r.addEventListener('change', function(){
+      if (r.checked) { orderState.setKey = r.value; renderEstimate(); }
+    });
+  });
+  renderEstimate();
+
+  var STORE_KEY = 'cafeMajuDemoOrders_v1';
+  var memoryOrders = [];
+  var storageOK = true;
+
+  function loadOrders(){
+    try {
+      var raw = window.localStorage.getItem(STORE_KEY);
+      if (!raw) return [];
+      var arr = JSON.parse(raw);
+      return Array.isArray(arr) ? arr : [];
+    } catch(e){
+      storageOK = false;
+      return memoryOrders.slice();
+    }
+  }
+  function saveOrders(arr){
+    memoryOrders = arr.slice();
+    try { window.localStorage.setItem(STORE_KEY, JSON.stringify(arr)); }
+    catch(e){ storageOK = false; }
+  }
+
+  function fmtSaved(iso){
+    var d = new Date(iso);
+    if (isNaN(d.getTime())) return '';
+    return d.getFullYear() + '.' + pad2(d.getMonth() + 1) + '.' + pad2(d.getDate()) + ' ' + pad2(d.getHours()) + ':' + pad2(d.getMinutes());
+  }
+  function fmtWhenInput(v){
+    if (!v) return '일시 미정';
+    var d = new Date(v);
+    if (isNaN(d.getTime())) return v;
+    return (d.getMonth() + 1) + '월 ' + d.getDate() + '일 (' + DAY_SHORT[d.getDay()] + ') ' + pad2(d.getHours()) + ':' + pad2(d.getMinutes());
+  }
+
+  var orderListEl = $('#orderList');
+  var orderCountEl = $('#orderCount');
+
+  function mk(tag, cls, text){
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text !== undefined && text !== null) e.textContent = text;
+    return e;
+  }
+
+  function renderOrders(){
+    if (!orderListEl) return;
+    var orders = loadOrders();
+    if (orderCountEl) orderCountEl.textContent = orders.length + '건';
+    orderListEl.innerHTML = '';
+    if (!orders.length) {
+      var empty = mk('div', 'empty-note', '아직 접수해 본 데모 주문이 없어요. 위 계산기에서 인원과 세트를 고르고 ‘데모 접수하기’를 눌러 보세요.');
+      orderListEl.appendChild(empty);
+      return;
+    }
+    orders.forEach(function(o, i){
+      var item = mk('div', 'order-item');
+      var top = mk('div', 'order-item-top');
+      var left = document.createElement('div');
+
+      var title = mk('div', 'order-item-title');
+      title.appendChild(mk('span', 'num', '#' + (orders.length - i)));
+      title.appendChild(document.createTextNode(String(o.name || '이름 없음')));
+      title.appendChild(mk('span', 'order-badge-demo', '데모'));
+      left.appendChild(title);
+      left.appendChild(mk('div', 'order-item-when', '저장 ' + fmtSaved(o.created) + ' · 희망 ' + fmtWhenInput(o.when)));
+
+      var del = mk('button', 'order-del', '삭제');
+      del.type = 'button';
+      del.setAttribute('data-id', o.id);
+      del.setAttribute('aria-label', '데모 접수 #' + (orders.length - i) + ' 삭제');
+
+      top.appendChild(left);
+      top.appendChild(del);
+      item.appendChild(top);
+
+      var meta = mk('div', 'order-item-meta');
+      meta.appendChild(mk('span', 'is-strong', (o.setLabel || '세트') + ' × ' + o.people + '명'));
+      meta.appendChild(mk('span', 'is-strong', '예상 ' + won(o.total)));
+      meta.appendChild(mk('span', '', String(o.space || '공간 미정')));
+      meta.appendChild(mk('span', '', '연락처 ' + String(o.phone || '-')));
+      item.appendChild(meta);
+
+      if (o.memo) item.appendChild(mk('p', 'order-item-memo', '요청: ' + o.memo));
+      orderListEl.appendChild(item);
+    });
+  }
+
+  if (orderListEl) {
+    orderListEl.addEventListener('click', function(e){
+      var btn = e.target.closest ? e.target.closest('.order-del') : null;
+      if (!btn) return;
+      var id = btn.getAttribute('data-id');
+      var orders = loadOrders().filter(function(o){ return o.id !== id; });
+      saveOrders(orders);
+      renderOrders();
+      toast('데모 접수 1건을 삭제했어요.');
+    });
+  }
+
+  var orderForm = $('#orderForm');
+  var orderError = $('#orderError');
+  var orderReceipt = $('#orderReceipt');
+
+  function showOrderError(msg){
+    if (!orderError) return;
+    if (!msg) { orderError.hidden = true; orderError.textContent = ''; return; }
+    orderError.hidden = false;
+    orderError.textContent = msg;
+  }
+
+  if (orderForm) {
+    orderForm.addEventListener('submit', function(e){
+      e.preventDefault();
+      showOrderError('');
+
+      var nameEl = $('#ofName'), phoneEl = $('#ofPhone'), spaceEl = $('#ofSpace'), whenEl = $('#ofWhen'), memoEl = $('#ofMemo');
+      var name = nameEl ? nameEl.value.trim() : '';
+      var phone = phoneEl ? phoneEl.value.trim() : '';
+      var phoneDigits = phone.replace(/[^0-9]/g, '');
+
+      if (!name) {
+        showOrderError('담당자명을 입력해 주세요.');
+        if (nameEl) nameEl.focus();
+        return;
+      }
+      if (phoneDigits.length < 9 || phoneDigits.length > 11) {
+        showOrderError('연락처를 숫자 9~11자리로 입력해 주세요. (예: 010-1234-5678)');
+        if (phoneEl) phoneEl.focus();
+        return;
+      }
+
+      var set = SETS[orderState.setKey] || SETS.coffee_dessert;
+      var order = {
+        id: 'o' + Date.now() + Math.floor(Math.random() * 1000),
+        created: new Date().toISOString(),
+        name: name,
+        phone: phone,
+        space: spaceEl ? spaceEl.value : '',
+        when: whenEl ? whenEl.value : '',
+        memo: memoEl ? memoEl.value.trim() : '',
+        people: orderState.people,
+        setKey: orderState.setKey,
+        setLabel: set.label,
+        unit: set.unit,
+        total: orderState.people * set.unit
+      };
+
+      var orders = loadOrders();
+      orders.unshift(order);
+      saveOrders(orders);
+      renderOrders();
+
+      if (orderReceipt) {
+        orderReceipt.innerHTML = '';
+        var box = document.createElement('div');
+        box.className = 'receipt';
+        box.setAttribute('role', 'status');
+        box.appendChild(mk('strong', '', '🧾 데모 접수 완료 (체험용)'));
+        box.appendChild(mk('p', 'r-line', name + ' 님 · ' + set.label + ' × ' + order.people + '명 · 예상 ' + won(order.total)));
+        box.appendChild(mk('p', '', '희망 일시: ' + fmtWhenInput(order.when) + ' · 공간: ' + (order.space || '미정')));
+        box.appendChild(mk('p', 'r-demo', '이 접수는 데모 체험용이라 실제 주문·결제·연락은 이루어지지 않아요. 아래 ‘데모 접수 목록’에만 저장됐어요.'));
+        box.appendChild(mk('p', 'r-demo', '* 실제 납품 시 사장님 구글 시트 + 이메일/카톡 알림으로 자동 연결됩니다'));
+        orderReceipt.appendChild(box);
+      }
+
+      if (memoEl) memoEl.value = '';
+      if (whenEl) whenEl.value = '';
+      toast('데모 접수로 저장했어요 ✓');
+    });
+  }
+
+  renderOrders();
+  if (!storageOK) {
+    var listNote = $('.order-list-card .note');
+    if (listNote) listNote.textContent = '이 브라우저에서는 저장소(localStorage)를 쓸 수 없어 새로고침하면 목록이 사라져요. 입력한 내용은 어디에도 전송되지 않아요.';
+  }
+
+  /* =========================================================
+     7. 첫 화면 탭 결정 (URL 해시)
+     ========================================================= */
+  (function initTabFromHash(){
+    var h = '';
+    try { h = (location.hash || '').replace('#', ''); } catch(e){}
+    if (h && TABS.indexOf(h) !== -1 && h !== 'home') {
+      activateTab(h, { scroll: false });
+    } else {
+      activateTab('home', { scroll: false });
+      try { history.replaceState(null, '', location.pathname + location.search); } catch(e){}
+    }
+  })();
+
+})();
+</script>
+</body>
+</html>
