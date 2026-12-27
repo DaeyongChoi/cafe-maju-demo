@@ -405,7 +405,8 @@ img{max-width:100%; display:block}
 .textarea{resize:vertical; min-height:72px; line-height:1.55}
 .input:focus,.select:focus,.textarea:focus{border-color:var(--navy); outline:none; box-shadow:0 0 0 3px rgba(27,59,75,.14)}
 .promo-output-card{position:sticky; top:78px}
-.promo-meta-row{display:flex; flex-wrap:wrap; gap:6px; align-items:center; margin-bottom:10px}
+.promo-meta-row{display:flex; flex-wrap:wrap; gap:6px; align-items:center; min-width:0; max-width:100%}
+.promo-meta-row .badge{white-space:normal; line-height:1.45; text-align:left; max-width:100%}
 .promo-output{
   margin:0; background:var(--cream); border:1px solid var(--line); border-radius:14px;
   padding:14px 14px; font-family:var(--sans); font-size:.9rem; line-height:1.7;
